@@ -1,0 +1,18 @@
+[package]
+name = "ctxroute-wrapup"
+description = "The wrapUp decision: due, judges in perimeter, refuse, release or settle."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-sources = { path = "../ctxroute-sources" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

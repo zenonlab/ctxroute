@@ -1,0 +1,19 @@
+[package]
+name = "ctxroute-wiring"
+description = "The wiring generator's decisions: manifest, plan, splice, harness dialect, renderers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

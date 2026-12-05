@@ -1,0 +1,24 @@
+[package]
+name = "ctxroute-store"
+description = "The per-scope state on disk and in the daemon's memory, its locks and its sweep."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-lock = { path = "../ctxroute-lock" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-store-model = { path = "../ctxroute-store-model" }
+ctxroute-time = { path = "../ctxroute-time" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

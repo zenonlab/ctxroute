@@ -1,0 +1,13 @@
+[package]
+name = "ctxroute-http"
+description = "Minimal HTTP/1.1 over a kernel stream (named pipe, Unix socket): the client today, the server in P8."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-sys = { path = "../ctxroute-sys" }

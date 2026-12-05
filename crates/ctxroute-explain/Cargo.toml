@@ -1,0 +1,28 @@
+[package]
+name = "ctxroute-explain"
+description = "Why / why-not introspection: for THIS action, what injects, and why (or why not)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-adapters = { path = "../ctxroute-adapters" }
+ctxroute-corpus = { path = "../ctxroute-corpus" }
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-cost = { path = "../ctxroute-cost" }
+ctxroute-gate = { path = "../ctxroute-gate" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-match = { path = "../ctxroute-match" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-shell = { path = "../ctxroute-shell" }
+ctxroute-sources = { path = "../ctxroute-sources" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

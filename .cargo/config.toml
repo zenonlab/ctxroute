@@ -1,0 +1,5 @@
+# `cargo gates` runs every mechanical gate of the workspace (the local CI entry point).
+[alias]
+gates = "run --quiet -p ctxroute-gates -- ci"
+# `cargo gates-budget` measures G4 (clean build per unit, incremental rebuild) in a wiped directory.
+gates-budget = "run --quiet -p ctxroute-gates -- compile-budget"

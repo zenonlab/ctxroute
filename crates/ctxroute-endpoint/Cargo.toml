@@ -1,0 +1,19 @@
+[package]
+name = "ctxroute-endpoint"
+description = "Where the daemon and its clients meet on each kernel, and taking that address."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-sha256 = { path = "../ctxroute-sha256" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

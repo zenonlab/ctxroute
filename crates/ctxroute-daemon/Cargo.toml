@@ -1,0 +1,30 @@
+[package]
+name = "ctxroute-daemon"
+description = "The long-lived daemon: lanes, engine thread, stale-code exit, idle exit, signals."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-corpus = { path = "../ctxroute-corpus" }
+ctxroute-daemon-model = { path = "../ctxroute-daemon-model" }
+ctxroute-endpoint = { path = "../ctxroute-endpoint" }
+ctxroute-http = { path = "../ctxroute-http" }
+ctxroute-invocations = { path = "../ctxroute-invocations" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-log = { path = "../ctxroute-log" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-routes = { path = "../ctxroute-routes" }
+ctxroute-sha256 = { path = "../ctxroute-sha256" }
+ctxroute-store = { path = "../ctxroute-store" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-time = { path = "../ctxroute-time" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-profile = { path = "../ctxroute-profile" }

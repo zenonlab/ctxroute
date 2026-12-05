@@ -1,0 +1,18 @@
+[package]
+name = "ctxroute-lint"
+description = "The fleet audits: declaration lint, rule collisions, AUTO doc facts, scope reach over tool names."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

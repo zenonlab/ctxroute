@@ -1,0 +1,13 @@
+[package]
+name = "ctxroute-jsvalue"
+description = "JavaScript values and byte-exact JSON.parse / JSON.stringify / Number toString."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jstext = { path = "../ctxroute-jstext" }

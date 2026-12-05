@@ -1,0 +1,17 @@
+[package]
+name = "ctxroute-shell"
+description = "The I/O edge of every hook: deadline, stdin payload, exit after flush."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

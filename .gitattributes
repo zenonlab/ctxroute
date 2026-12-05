@@ -1,0 +1,3 @@
+# Same bytes on every OS: the port is judged byte for byte against Node, so no checkout may
+# rewrite line endings.
+* text=auto eol=lf

@@ -1,0 +1,27 @@
+[package]
+name = "ctxroute-wiring-cli"
+description = "The guarded writers: render-units, declare-http-address, wiring-generate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-shell = { path = "../ctxroute-shell" }
+ctxroute-time = { path = "../ctxroute-time" }
+ctxroute-wiring = { path = "../ctxroute-wiring" }
+ctxroute-wrapup = { path = "../ctxroute-wrapup" }
+ctxroute-hooks = { path = "../ctxroute-hooks" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-daemon-model = { path = "../ctxroute-daemon-model" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

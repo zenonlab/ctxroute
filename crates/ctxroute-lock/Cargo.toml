@@ -1,0 +1,15 @@
+[package]
+name = "ctxroute-lock"
+description = "The cross-process lock over state/: an atomic directory, a holder pid, the kernel's word on death."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-sys = { path = "../ctxroute-sys" }

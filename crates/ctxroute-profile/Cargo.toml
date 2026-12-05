@@ -1,0 +1,17 @@
+[package]
+name = "ctxroute-profile"
+description = "Harness dialect, derived observables registry and protocol routes, as data."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

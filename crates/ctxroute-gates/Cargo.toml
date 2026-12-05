@@ -1,0 +1,14 @@
+[package]
+name = "ctxroute-gates"
+description = "Mechanical gates of the ctxroute Rust workspace (dev tool, never shipped)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-profile = { path = "../ctxroute-profile" }

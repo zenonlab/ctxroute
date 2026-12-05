@@ -1,0 +1,14 @@
+[package]
+name = "ctxroute-cadence-spec"
+description = "The independent model of the cadence (port of cadence-spec.js): written from the intention, never from the gate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }

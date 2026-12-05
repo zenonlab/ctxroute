@@ -1,0 +1,23 @@
+[package]
+name = "ctxroute-wrapup-io"
+description = "The I/O of the wrapUp option: the sensor and touch recorders, the judge runner, the end-of-turn shell."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-adapters = { path = "../ctxroute-adapters" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-lock = { path = "../ctxroute-lock" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-store = { path = "../ctxroute-store" }
+ctxroute-wrapup = { path = "../ctxroute-wrapup" }

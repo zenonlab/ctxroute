@@ -1,0 +1,26 @@
+[package]
+name = "ctxroute-gate"
+description = "The engine's single decision point: setting cascade, delivery, refusal, per-doc state."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-budget = { path = "../ctxroute-budget" }
+ctxroute-category = { path = "../ctxroute-category" }
+ctxroute-cost = { path = "../ctxroute-cost" }
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-match = { path = "../ctxroute-match" }
+
+[dev-dependencies]
+ctxroute-cadence-spec = { path = "../ctxroute-cadence-spec" }
+ctxroute-category = { path = "../ctxroute-category" }
+ctxroute-oracle = { path = "../ctxroute-oracle" }

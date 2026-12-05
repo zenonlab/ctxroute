@@ -1,0 +1,42 @@
+[package]
+name = "ctxroute-hooks"
+description = "The hook bodies and shells: the write guard, the gate shells, the session hooks."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-adapters = { path = "../ctxroute-adapters" }
+ctxroute-budget = { path = "../ctxroute-budget" }
+ctxroute-category = { path = "../ctxroute-category" }
+ctxroute-corpus = { path = "../ctxroute-corpus" }
+ctxroute-endpoint = { path = "../ctxroute-endpoint" }
+ctxroute-gate = { path = "../ctxroute-gate" }
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-http = { path = "../ctxroute-http" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-daemon-model = { path = "../ctxroute-daemon-model" }
+ctxroute-doctor-model = { path = "../ctxroute-doctor-model" }
+ctxroute-time = { path = "../ctxroute-time" }
+ctxroute-wrapup-io = { path = "../ctxroute-wrapup-io" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-lock = { path = "../ctxroute-lock" }
+ctxroute-match = { path = "../ctxroute-match" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-pretool = { path = "../ctxroute-pretool" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-sources = { path = "../ctxroute-sources" }
+ctxroute-shell = { path = "../ctxroute-shell" }
+ctxroute-store = { path = "../ctxroute-store" }
+ctxroute-store-model = { path = "../ctxroute-store-model" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

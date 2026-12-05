@@ -1,0 +1,162 @@
+# G9 parity ledger: one line per Node runtime file (src/, tools/, service/, mods/, vendored types excluded).
+# node-file<TAB>status<TAB>detail. Status: todo (detail = target crate), ported (detail = the Rust test that proves it),
+# not-ported (detail = reason), keep / adapt (detail = what stays or changes). Generated once from PORT-INVENTORY, then edited by hand.
+src/backlog-ceiling-pure.js	ported	listen_diagnoses_equal_node
+src/badge-label-pure.js	ported	badge_label_equals_node_on_the_grid
+src/budget.js	ported	plans_and_frames_equal_node_on_the_grid
+src/cadence-spec.js	ported	cadence_equals_node_engine_and_model_on_the_exhaustive_domain
+src/canary.js	ported	canary_equals_node
+src/carryover-pure.js	ported	replayed_tables_equal_node_step_by_step
+src/category-pure.js	ported	context_facts_and_admits_equal_node_on_every_pair
+src/category-store-pure.js	ported	category_store_state_equals_node
+src/ci-steps-pure.js	not-ported	(judges the Node CI workflows; the Rust repo gets its own ci command in ctxroute-gates)
+src/client-core.js	ported	gate_shells_equal_node
+src/collect-core.js	ported	collection_equals_node
+src/collect-scope-pure.js	ported	replayed_tables_equal_node_step_by_step
+src/collisions.js	ported	collisions_and_reach_equal_node
+src/commit-msg-lang.js	not-ported	(repo gate of the Node tree, needs the eld detector; reused AS A TOOL by ctxroute-gates through node)
+src/commit-msg-leak.js	not-ported	(repo gate; reused as a tool through node, see PORT-PLAN gates)
+src/corpus-cache.js	ported	corpus_reads_equal_node
+src/corpus.js	ported	corpus_reads_equal_node
+src/cost-pure.js	ported	report_and_friends_equal_node_on_generated_cases
+src/deadline.js	ported	the_deadline_fires_and_holds_like_node
+src/declared-paths-pure.js	ported	endpoint_equals_node
+src/delivery-notice-pure.js	ported	replayed_tables_equal_node_step_by_step
+src/deploy-pure.js	ported	deploy_and_addresses_equal_node
+src/deployed-scan.js	ported	deployed_equal_node
+src/deps-criticality-pure.js	not-ported	(judges npm pins; the Rust equivalent is gate G2 in ctxroute-gates)
+src/derived-observables.js	ported	derivations_equal_node_on_generated_commands
+src/differential-normalize.js	not-ported	as runtime; its two normalisations are re-implemented in ctxroute-oracle (dev crate) and judged against the JS one
+src/disk-writers-pure.js	not-ported	(judges the JS tree; re-expressed as gate G9 over Rust with ast-grep)
+src/docfacts.js	ported	docfacts_equal_node
+src/doctor-wiring-pure.js	ported	wiring_findings_equal_node
+src/emission-core.js	ported	emission_equals_node
+src/foreign-identifier-pure.js	not-ported	(judges JS identifiers; gate G5 judges Rust identifiers)
+src/frame-sequencer-pure.js	ported	replayed_tables_equal_node_step_by_step
+src/freshness-scope-pure.js	ported	replayed_tables_equal_node_step_by_step
+src/frontmatter.js	ported	every_real_doc_parses_and_validates_like_node
+src/gate.js	ported	cadence_equals_node_engine_and_model_on_the_exhaustive_domain
+src/guard-core.js	ported	guard_equals_node
+src/harness-conformance.js	ported	conformance_equals_node
+src/harness-profile.js	ported	exported_tables_equal_node
+src/hooks/canary-check.js	ported	canary_check_equals_node
+src/hooks/codex-doc-inject.js	ported	gate_shells_equal_node
+src/hooks/codex-doc-write-guard.js	ported	write_guard_shells_equal_node
+src/hooks/ctxroute-reset.js	ported	reset_equals_node
+src/hooks/daemon-ensure.js	ported	ensure_equals_node
+src/hooks/doc-inject.js	ported	gate_shells_equal_node
+src/hooks/doc-write-guard.js	ported	write_guard_shells_equal_node
+src/hooks/http-daemon.js	ported	replaced_binary_exits_90
+src/hooks/http-server.js	ported	daemon_equals_node
+src/hooks/legacy-mcp-inject.js	not-ported	(unwired relic, kept in Node as the MCP differential oracle; doctor requires its ABSENCE - the Rust doctor keeps that check)
+src/hooks/mod-endpoint.js	ported	mod_endpoint_equals_node
+src/hooks/owner-client.js	ported	worker_threads_share_one_memory_equal_node
+src/hooks/server-thread.js	ported	worker_threads_share_one_memory_equal_node
+src/hooks/session-inject.js	ported	session_inject_equals_node
+src/hooks/state-client.js	ported	state_client_equals_node
+src/hooks/state-owner-entry.js	ported	worker_threads_share_one_memory_equal_node
+src/hooks/state-owner-thread.js	ported	worker_threads_share_one_memory_equal_node
+src/hooks/thread-boot.js	ported	worker_threads_share_one_memory_equal_node
+src/hooks/turn-count.js	ported	turn_count_equals_node
+src/hooks/wrap-up-observe.js	ported	wrap_up_shells_equal_node
+src/hooks/wrap-up-stop.js	ported	passing_and_failing_judges_equal_node
+src/hooks/wrap-up-touch.js	ported	wrap_up_shells_equal_node
+src/http2-preface-pure.js	ported	listen_diagnoses_equal_node
+src/invocation-snapshot-pure.js	ported	snapshot_equals_node
+src/judge-runner.js	ported	broken_judges_equal_node
+src/kernel-bind.js	ported	bind_equals_node
+src/kernel-endpoint.js	ported	endpoint_equals_node
+src/language-spec.js	not-ported	(stays in Node as the independent language model; driven by ctxroute-oracle)
+src/leak-list.js	not-ported	as runtime; gate G6 reuses it through node
+src/lib-pure.js	ported	pair_functions_equal_node
+src/lifecycle-log-pure.js	ported	journals_and_lifecycle_equal_node
+src/lifecycle-log.js	ported	journal_writer_equals_node
+src/lifecycle-pure.js	ported	lifecycle_equals_node
+src/lint.js	ported	fleet_lint_equals_node
+src/loader.js	ported	real_corpus_rules_and_selections_equal_node
+src/lock.js	ported	lock_contract_equals_node
+src/log-journals-pure.js	ported	journals_and_lifecycle_equal_node
+src/log-pure.js	ported	settings_format_and_rotation_equal_node
+src/log.js	ported	journal_writer_equals_node
+src/memory-store-pure.js	ported	replayed_operations_equal_node_step_by_step
+src/memory-store.js	ported	state_stores_equal_node
+src/model-twin-pure.js	not-ported	(judges JS model/engine twins; the Rust repo has no twin pair: the models stay in Node)
+src/mutation-scope-pure.js	not-ported	(Stryker config generator; Rust mutation testing is a separate decision D9)
+src/oracle.js	not-ported	(reads the frozen protect-files oracle; stays a Node-side judge)
+src/owner-ops.js	ported	listeners_share_one_memory_equal_node
+src/paths.js	ported	runtime_addresses_equal_node
+src/pretool-core.js	ported	pretool_run_equals_node
+src/protocol-routes-pure.js	ported	exported_tables_equal_node
+src/quadratic-budget-pure.js	not-ported	(judges the JS tree; re-expressed as gate G8 over Rust)
+src/rendezvous-budget-pure.js	not-ported	(judges the JS tree; re-expressed as gate G10 over Rust)
+src/response-pure.js	ported	text_walk_paths_and_filters_equal_node
+src/scope-reach-pure.js	ported	collisions_and_reach_equal_node
+src/session-store.js	ported	state_stores_equal_node
+src/source-adapters.js	ported	collection_equals_node
+src/sources/file.js	ported	file_source_equals_node_engine_and_spec_on_the_exhaustive_domain
+src/sources/mcp.js	ported	mcp_source_equals_node_engine_and_spec_order_included
+src/sources/session.js	ported	session_docs_equal_node_on_real_and_generated_corpora
+src/sources/skill.js	ported	skill_source_equals_node_engine_and_spec_on_three_dimensions
+src/sources/tool.js	ported	tool_source_equals_node_engine_and_spec
+src/split-scope-pure.js	ported	split_key_notice_messages_and_unserved_equal_node
+src/stale-code-pure.js	ported	stale_code_equals_node
+src/stale-code.js	ported	replaced_binary_exits_90
+src/state-crdt-pure.js	not-ported	decision D8: no runtime consumer exists today; ported the day one does (state-crdt-pure.js)
+src/state-entry-rebuild-pure.js	not-ported	(judges the JS tree; Rust gets an ast-grep rule if the class exists in Rust)
+src/state-eviction-pure.js	ported	eviction_plan_equals_node_on_the_grid
+src/state-eviction.js	ported	state_stores_equal_node
+src/stdin-json.js	ported	stdin_payloads_parse_like_node
+src/stdout-exit.js	ported	a_large_print_arrives_whole
+src/store-resolve.js	ported	state_stores_equal_node
+src/temporal-budget-pure.js	not-ported	(judges the JS tree; re-expressed as gate G8 over Rust)
+src/thread-channel-pure.js	not-ported	(D23: V8 isolates share only SharedArrayBuffer bytes, hence a slot layout and a size refusal; Rust threads share one heap and reach the owner through a std channel of owned values, so no slot and no truncation class exist; the 30 s wait ceiling moves to ctxroute-owner)
+src/turn-core.js	ported	state_stores_equal_node
+src/vendor-deadline.js	not-ported	(patches JS fleet hooks with deadline.js; meaningless for a binary - the hook fleet is not ctxroute)
+src/wiring-dialect.js	ported	dialect_render_and_serialize_equal_node
+src/wiring-plan.js	ported	plan_and_manifest_equal_node
+src/worker-pool-pure.js	ported	pool_equals_node
+src/wrap-up-pure.js	ported	verdicts_decisions_and_reports_equal_node
+tools/check-collisions.js	ported	check_collisions_equals_node
+tools/ci.mjs	not-ported	(runs the Node CI steps; replaced by ctxroute-gates ci)
+tools/commit-msg-check.js	not-ported	(repo commit-msg hook; the Rust repo reuses it through node, gate G5/G6)
+tools/deploy.js	ported	deploy_reconciles_like_node
+tools/doctor.js	ported	settings_equal_node
+tools/explain.js	ported	explain_diagnoses_paths_like_node
+tools/language-doc.js	ported	language_doc_equals_node
+tools/lint-corpus.js	ported	lint_corpus_equals_node
+tools/matcher-suite-check.js	not-ported	(npm pretest of a linked package; no Rust counterpart)
+tools/mutation-scope.js	not-ported	(generates the Stryker config of the JS tree; Rust mutation testing uses cargo-mutants as a tool, decision D9)
+tools/scope-reach.js	ported	scope_reach_equals_node
+tools/wiring-generate.js	ported	wiring_generate_emits_like_node
+service/com.ctxroute.http.eager.plist	keep	(data) - ProgramArguments re-pointed from node+http-daemon.js to the binary; ctxroute-wiring-cli renders it
+service/com.ctxroute.http.plist	keep	(data) - same re-pointing; shim still needed or replaced, D6
+service/ctxroute-adapter.task.xml	keep	AS-IS (runs reconcile-adapter-windows.ps1, no node)
+service/ctxroute-http.service	keep	(data) - ExecStart re-pointed to the binary
+service/ctxroute-http.socket	keep	AS-IS
+service/ctxroute-http.task.xml	keep	(data) - action re-pointed (hidden-launch.vbs argument)
+service/declare-http-address.js	ported	declare_http_address_equals_node
+service/hidden-launch.vbs	keep	launches the binary instead of node; exit code must still survive
+service/install-linux.sh	adapt	calls node for port derivation and verification; re-pointed to the binary
+service/install-macos.sh	adapt	same; compiles the shim (D6)
+service/install-windows.ps1	adapt	resolves mode with node -p over paths.js/lifecycle-pure.js; must call the binary instead
+service/launchd-socket-shim.c	keep	or REPLACE by a direct hand-declared launch_activate_socket call in ctxroute-sys, D6
+service/README.md	keep	(doc) - updated for the binary
+service/reconcile-adapter-windows.ps1	keep	AS-IS (no node)
+service/render-units-pure.js	ported	render_units_equals_node
+service/render-units.js	ported	render_units_equals_node
+service/verify-responds.sh	keep	uses node for a POST; re-point or use the binary as client
+service/verify-window.sh	keep	same
+mods/ctxroute-gate/.claude-plugin/plugin.json	keep	AS-IS (harness-side plugin, TypeScript run by Claude Code)
+mods/ctxroute-gate/hooks/hooks.json	keep	AS-IS
+mods/ctxroute-gate/hooks/register.test.ts	keep	AS-IS
+mods/ctxroute-gate/hooks/register.ts	adapt	spawns node <root>/src/hooks/mod-endpoint.js --harness claudeCode; must spawn the binary
+mods/ctxroute-gate/tsconfig.json	keep	AS-IS
+mods/hermes-gate/.gitignore	keep	AS-IS (not in FILE-MAP: a hole of the Node repo, reported)
+mods/hermes-gate/plugin.yaml	keep	AS-IS
+mods/hermes-gate/test_gate.py	keep	AS-IS
+mods/hermes-gate/__init__.py	adapt	spawns node <CTXROUTE_ROOT>/src/hooks/<script>; must spawn the binary
+mods/wrap-up-sensor/.claude-plugin/plugin.json	keep	AS-IS
+mods/wrap-up-sensor/hooks/hooks.json	keep	AS-IS
+mods/wrap-up-sensor/hooks/register.test.ts	keep	AS-IS
+mods/wrap-up-sensor/hooks/register.ts	adapt	spawns node <root>/src/hooks/wrap-up-observe.js; must spawn the binary
+mods/wrap-up-sensor/tsconfig.json	keep	AS-IS

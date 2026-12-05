@@ -1,0 +1,27 @@
+[package]
+name = "ctxroute-routes"
+description = "The daemon's answer to one request: the gate and mod lanes, the purge, turn and emit routes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-adapters = { path = "../ctxroute-adapters" }
+ctxroute-budget = { path = "../ctxroute-budget" }
+ctxroute-category = { path = "../ctxroute-category" }
+ctxroute-corpus = { path = "../ctxroute-corpus" }
+ctxroute-invocations = { path = "../ctxroute-invocations" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-lock = { path = "../ctxroute-lock" }
+ctxroute-lru = { path = "../ctxroute-lru" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-pretool = { path = "../ctxroute-pretool" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-store = { path = "../ctxroute-store" }

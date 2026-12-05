@@ -1,0 +1,17 @@
+[package]
+name = "ctxroute-daemon-model"
+description = "The daemon's decisions: lifecycle, supervisor probe, accept queue, HTTP/2 preface, serving pool, stale code."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

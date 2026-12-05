@@ -1,0 +1,10 @@
+[package]
+name = "ctxroute-sys"
+description = "The ONLY crate that talks to the operating system directly (unsafe and extern live here)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false

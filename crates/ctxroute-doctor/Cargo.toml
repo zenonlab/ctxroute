@@ -1,0 +1,25 @@
+[package]
+name = "ctxroute-doctor"
+description = "The dead-man switch as a process: probes by real effect, wiring, Codex, deployed drift, harness conformance, deploy."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-adapters = { path = "../ctxroute-adapters" }
+ctxroute-daemon-model = { path = "../ctxroute-daemon-model" }
+ctxroute-doctor-model = { path = "../ctxroute-doctor-model" }
+ctxroute-hooks = { path = "../ctxroute-hooks" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-sha256 = { path = "../ctxroute-sha256" }
+ctxroute-shell = { path = "../ctxroute-shell" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-wiring-cli = { path = "../ctxroute-wiring-cli" }

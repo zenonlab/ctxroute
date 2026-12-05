@@ -1,0 +1,29 @@
+[package]
+name = "ctxroute"
+description = "The one shipped binary: hook shells, daemon, corpus tools, wiring tools, explain."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "ctxroute"
+path = "src/main.rs"
+
+[dependencies]
+ctxroute-corpus-tools = { path = "../ctxroute-corpus-tools" }
+ctxroute-daemon = { path = "../ctxroute-daemon" }
+ctxroute-doctor = { path = "../ctxroute-doctor" }
+ctxroute-explain = { path = "../ctxroute-explain" }
+ctxroute-hooks = { path = "../ctxroute-hooks" }
+ctxroute-shell = { path = "../ctxroute-shell" }
+ctxroute-wiring-cli = { path = "../ctxroute-wiring-cli" }
+
+[dev-dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+ctxroute-store-model = { path = "../ctxroute-store-model" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-wiring = { path = "../ctxroute-wiring" }

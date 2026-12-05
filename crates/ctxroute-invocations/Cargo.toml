@@ -1,0 +1,19 @@
+[package]
+name = "ctxroute-invocations"
+description = "The daemon's per-invocation tables: frame sequencer, freshness, delivery notice, collect and split scopes, carryover, snapshot."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lru = { path = "../ctxroute-lru" }
+ctxroute-sha256 = { path = "../ctxroute-sha256" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

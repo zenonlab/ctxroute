@@ -1,0 +1,18 @@
+[package]
+name = "ctxroute-corpus"
+description = "Reading the doc corpus, and the daemon's cache of it invalidated by the kernel."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-sys = { path = "../ctxroute-sys" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

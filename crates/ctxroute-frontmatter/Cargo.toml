@@ -1,0 +1,21 @@
+[package]
+name = "ctxroute-frontmatter"
+description = "The doc frontmatter: a deliberate YAML subset reader, the setting registry, operator forms, validators."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-category = { path = "../ctxroute-category" }
+ctxroute-cost = { path = "../ctxroute-cost" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-specdomain = { path = "../ctxroute-specdomain" }

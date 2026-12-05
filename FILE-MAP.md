@@ -1,0 +1,449 @@
+# File map
+
+One line per file of the tree; `cargo gates` (G14) fails on a file without its line and on a line
+naming a file that does not exist.
+
+- `.cargo/config.toml`: the `cargo gates` (local CI entry point) and `cargo gates-budget` (G4) aliases.
+- `.github/workflows/ci.yml`: G13, the local CI (`cargo gates`, `cargo test`) on Windows, Linux and macOS.
+- `.gitattributes`: LF line endings on every OS (same bytes everywhere).
+- `.gitignore`: ignores the build directory.
+- `Cargo.lock`: tracked; G2 checks that it lists workspace crates only (zero external crate).
+- `Cargo.toml`: workspace: members, shared package fields, fast dev profile.
+- `FILE-MAP.md`: this map.
+- `GATE-BUDGETS.tsv`: G8 declarations (time, disk writes, nested loops) with their reasons.
+- `LICENSE`: MIT.
+- `PORT-LEDGER.tsv`: G9 parity ledger, one line per Node runtime file and what became of it.
+- `README.md`: what the port is, its measured status, how to build, the programs of the one binary, tests and gates.
+- `assay.conf`: this repository's test bench as played by assay (one bench for every project): only what is specific here, every decision is assay's.
+- `crates/ctxroute-adapters/Cargo.toml`: manifest of the source registry crate.
+- `crates/ctxroute-adapters/src/file.rs`: the file source adapter: the fleet corpus parsed once (with whether a doc declares a volume word), its badge.
+- `crates/ctxroute-adapters/src/lib.rs`: ports of src/source-adapters.js and src/collect-core.js: the registry, the accumulator, loadConfig, collectAll (D35), volumeWatched (what arms the volume count).
+- `crates/ctxroute-adapters/src/mcp.rs`: the MCP source adapter, local fail-open, its badge.
+- `crates/ctxroute-adapters/src/skill.rs`: the skill source adapter: the body read live, the pointer fallback, its badge.
+- `crates/ctxroute-adapters/src/tool.rs`: the tool source adapter, reusing what the file source parsed.
+- `crates/ctxroute-adapters/tests/volume_watched_differential.rs`: volumeWatched against Node on eight trees (config, file doc valid or not, MCP doc, words only named in a body), cache off and on equal; absent folders = the declared divergence D118.
+- `crates/ctxroute-adapters/tests/collect_differential.rs`: every accumulator, badge, journal line and loaded config against Node on a real tree.
+- `crates/ctxroute-adapters/tests/memory_profile.rs`: heap held per stage of loading a corpus (texts, parse, rules, compile, automaton); skipped without CTXROUTE_MEMORY_CORPUS.
+- `crates/ctxroute-adapters/tests/rederive_memory.rs`: live heap held after each re-derivation of a corpus copy whose doc is edited, and the peak while deriving (at most 1.5 times what is held); skipped without CTXROUTE_MEMORY_CORPUS.
+- `crates/ctxroute-cadence-spec/Cargo.toml`: the independent cadence model's crate: depends on the JavaScript value and its operators only, never on an engine crate.
+- `crates/ctxroute-cadence-spec/src/lib.rs`: port of src/cadence-spec.js: the five rules of the cadence, written from the intention; where a NEW cadence word is taught now that Node is frozen.
+- `crates/ctxroute-cadence-spec/src/words.rs`: what each cadence word accepts: validity per setting, share of the window, distance, volume level, pressure steps, answer filter, category conditions.
+- `crates/ctxroute-cadence-spec/src/cascade.rs`: the 4-stage cascade, category against the context, the global filter by target, the filter on the answer.
+- `crates/ctxroute-cadence-spec/src/decide.rs`: the model of gate.decide: bins, drift of ignored docs, alternation, delivery, memory, lock, tiers crossed, meter reading.
+- `crates/ctxroute-category/Cargo.toml`: manifest of the category crate.
+- `crates/ctxroute-category/src/lib.rs`: port of src/category-pure.js (declared and derived identity, declaration forms, admits).
+- `crates/ctxroute-category/src/store.rs`: port of src/category-store-pure.js (the per-scope declared categories state).
+- `crates/ctxroute-category/tests/node_differential.rs`: every declaration form, every identity, context and declaration pair, and the store state equal to Node.
+- `crates/ctxroute-corpus-tools/Cargo.toml`: manifest of the fleet-corpus tools crate (one binary, the tool named first).
+- `crates/ctxroute-corpus-tools/src/collisions.rs`: port of tools/check-collisions.js: the cross-over report, text or JSON.
+- `crates/ctxroute-corpus-tools/src/fleet_read.rs`: the fleet reads lint-corpus needs: JSON files, the markdown walk, source tags, declared MCP servers.
+- `crates/ctxroute-corpus-tools/src/language.rs`: port of tools/language-doc.js: the AUTO blocks derived from the code, verified or rewritten.
+- `crates/ctxroute-corpus-tools/src/lib.rs`: the tool table and its dispatch.
+- `crates/ctxroute-corpus-tools/src/lint.rs`: port of tools/lint-corpus.js: the fleet lint, its level and its hollow-fleet refusal.
+- `crates/ctxroute-corpus-tools/src/cli.rs`: `ctxroute corpus-tools <tool>`, the process: both streams whole, then the tool's exit code.
+- `crates/ctxroute-corpus-tools/src/out.rs`: the captured stdout, stderr and exit code of one tool run.
+- `crates/ctxroute-corpus-tools/src/reach.rs`: port of tools/scope-reach.js: which scope patterns live inside real tool names, from the transcripts.
+- `crates/ctxroute-corpus/tests/parallel_walk.rs`: the parallel file reads of walk against the sequential walk they replaced, on 300 docs in nested directories.
+- `crates/ctxroute-jsvalue/tests/shared_copies.rs`: objects and strings shared between copies and copied on write: a written copy never changes the original; own-key order and lookups past the lazy index threshold; remove keeps both.
+- `crates/ctxroute-match/src/automaton.rs`: every pattern of a rule set found in one pass over a text (Aho-Corasick over UTF-16 units), equal to includes.
+- `crates/ctxroute-match/tests/automaton.rs`: the one-pass automaton against includes on random pattern sets and texts, lone surrogates included.
+- `crates/ctxroute-sys/src/alloc.rs`: a counting global allocator for tests (live bytes and blocks), never installed in the shipped binary.
+- `crates/ctxroute-sys/src/dir.rs`: THE door to list a directory in Node's order (sorted by bytes on Linux and macOS, the NTFS order on Windows); gate G17.
+- `crates/ctxroute-wiring-cli/src/service.rs`: service-facts host|port|lifecycle, check-json and free-port: the facts the service scripts asked node for, from the daemon's own resolution points.
+- `crates/ctxroute-wiring/src/programs.rs`: the ONE closed table from a wired Node module to the shipped binary's words; unknown module or unusable path = named refusal.
+- `crates/ctxroute-wiring/tests/binary_program.rs`: the binary command form over the real manifest: equal to Node's but for the program, refusals, splice owning both forms.
+- `crates/ctxroute/Cargo.toml`: manifest of the one shipped binary `ctxroute` (multi-call).
+- `crates/ctxroute/build.rs`: embeds `ctxroute.exe.manifest` into the Windows MSVC binary (segment heap); nothing on any other target.
+- `crates/ctxroute/ctxroute.exe.manifest`: the Windows application manifest: `heapType` SegmentHeap, freed memory handed back to the system.
+- `crates/ctxroute/tests/bench_vs_node.rs`: the RAM and CPU bench: twin daemons serve one 320-request workload; Rust's peak working set under a third of Node's and its workload CPU under Node's, measured by the kernel.
+- `crates/ctxroute/tests/common/mod.rs`: the ONE door for the process tests' helpers: throwaway trees, file writers, rendezvous names, hooks journal and state files, the daemon twins' ports, start and connection.
+- `crates/ctxroute/tests/corpus_tools_shell.rs`: check-collisions, lint-corpus and scope-reach as processes against Node on a throwaway fleet.
+- `crates/ctxroute/tests/daemon_corpus_change.rs`: a doc changed, retargeted or added while both daemons run is served changed (the parsed-corpus memory is dropped by the kernel's report).
+- `crates/ctxroute/tests/helpers_door.rs`: the guard of the helpers' door: a test file never defines again what tests/common provides (names derived from the door), nor a teardown of its own.
+- `crates/ctxroute-doctor/Cargo.toml`: manifest of the dead-man switch's I/O half (programs `ctxroute doctor` and `ctxroute deploy`).
+- `crates/ctxroute-doctor/src/cli.rs`: `ctxroute doctor` and `ctxroute deploy`, the processes: live output, then the flushed exit.
+- `crates/ctxroute-doctor/src/codex.rs`: port of doctor.js checkCodexWiring and checkCodexFeatures: six channels, files of THIS repo, the context ceiling per block, anti-double injection, the feature flag.
+- `crates/ctxroute-doctor/src/codex_text.rs`: the Codex checks' regular expressions ported by hand on UTF-16 units (lazy path class, split on a lookahead, `m`-flag lines).
+- `crates/ctxroute-doctor/src/deploy.rs`: port of tools/deploy.js: three facts measured, plan_deploy executed (a byte copy of the drifted paths), the judge re-run.
+- `crates/ctxroute-doctor/src/deployed.rs`: port of doctor.js checkDeployed: directory, git ls-files, empty-scope floor, the drift verdict printed.
+- `crates/ctxroute-doctor/src/harness.rs`: port of doctor.js harnessConformance: one real payload judged supported, degraded or incompatible, plus the wrapUp option and the pressure words.
+- `crates/ctxroute-doctor/src/lib.rs`: port of doctor.js main: the probe, the optional groups, the reduced-run notice, the scream (exit 1) or the tool failure (exit 2).
+- `crates/ctxroute-doctor/src/out.rs`: say / log / check, each line written at once (`--quiet` silences successes only).
+- `crates/ctxroute-doctor/src/probe.rs`: port of doctor.js probe (first half): the gate's MCP, file and skill paths, the reset, the session gate, the write guard, by real effect.
+- `crates/ctxroute-doctor/src/probe_more.rs`: port of doctor.js probe (second half): turn counter, both Codex shells, the canary on BOTH verdicts.
+- `crates/ctxroute-doctor/src/scan.rs`: port of src/deployed-scan.js: git ls-files src, line-ending-normalised hashes on both sides, shared by doctor and deploy.
+- `crates/ctxroute-doctor/src/waiter.rs`: port of doctor.js createEventWaiter and the read through a rename window: kernel signal, backoff with full jitter, a generous ceiling.
+- `crates/ctxroute-doctor/src/wiring.rs`: port of doctor.js checkInstall and checkWiring: findings from the model, disk and copy checks, declared address presence, the OS supervisor.
+- `crates/ctxroute-sys/src/ifaddr.rs`: this machine's interface addresses in Node's os.networkInterfaces order (GetAdaptersAddresses, getifaddrs), IPv6 written as libuv writes it.
+- `crates/ctxroute-sys/tests/ifaddr.rs`: the loopback listed on every OS; IPv6 text checked on fixed vectors.
+- `crates/ctxroute/src/main.rs`: `ctxroute <program> [args]`: hook, daemon, corpus-tools, wiring, explain, doctor, deploy; an unknown program is refused (exit 2).
+- `crates/ctxroute/tests/deploy_shell.rs`: deploy as a process against Node on throwaway git repositories: every refusal, a drift reconciled and re-judged, a copy in step.
+- `crates/ctxroute/tests/doctor_shell.rs`: doctor as a process against Node: bare, quiet, settings, Codex, deployed, harness; byte for byte.
+- `crates/ctxroute/tests/language_doc_shell.rs`: language-doc as a process against Node: in step, drifted, rewritten, missing.
+- `crates/ctxroute-corpus/Cargo.toml`: manifest of the corpus crate.
+- `crates/ctxroute-corpus/src/cache.rs`: port of src/corpus-cache.js: roots and files held until the kernel reports their directory, bounded.
+- `crates/ctxroute-corpus/src/lib.rs`: port of src/corpus.js: the walk, a single doc, the Corpus reader with its optional cache, read_derived (a value per type over a kept root).
+- `crates/ctxroute-corpus/tests/corpus_io_differential.rs`: reads and cache against Node under one scripted watch; read_derived reused until the kernel moves the root; the kernel cache never serves a stale doc; a derived root releases its texts yet never serves them empty.
+- `crates/ctxroute-cost/Cargo.toml`: manifest of the cost crate.
+- `crates/ctxroute-cost/src/lib.rs`: port of src/cost-pure.js (form errors, crossed, report, the window share, gap and tiers readings).
+- `crates/ctxroute-cost/tests/node_differential.rs`: every function equal to cost-pure.js through the oracle, 2,000 generated cases.
+- `crates/ctxroute-cost/tests/pressure_differential.rs`: the pressure words (percent, share, gap, tiers, watched) equal cost-pure.js, edge forms and 2,000 generated cases.
+- `crates/ctxroute-daemon-model/Cargo.toml`: manifest of the daemon decisions crate.
+- `crates/ctxroute-daemon-model/src/lib.rs`: the daemon's decisions with no I/O.
+- `crates/ctxroute-daemon-model/src/lifecycle.rs`: port of src/lifecycle-pure.js: lifecycle mode, idle window and verdict, Windows supervisor probe, the outage notice.
+- `crates/ctxroute-daemon-model/src/listen.rs`: ports of src/backlog-ceiling-pure.js and src/http2-preface-pure.js: accept-queue fields, HTTP/2 preface diagnosis.
+- `crates/ctxroute-daemon-model/src/pool.rs`: port of src/worker-pool-pure.js: pool size, socket assignment, least loaded thread, offload rule.
+- `crates/ctxroute-daemon-model/src/stale.rs`: port of src/stale-code-pure.js: stale verdict and watched directories (input is the executable, D5).
+- `crates/ctxroute-daemon-model/tests/node_differential.rs`: grids of valid and invalid inputs for every daemon decision equal Node, with distinct-answer floors.
+- `crates/ctxroute-daemon/Cargo.toml`: manifest of the daemon crate (binary `ctxroute-daemon`).
+- `crates/ctxroute-daemon/src/conn.rs`: one connection of a lane: requests read, answered by the engine, written back; socket-cut and the once-per-lane HTTP/2 preface notice.
+- `crates/ctxroute-daemon/src/engine.rs`: the ONE thread that owns the daemon's memory (store, invocation tables, memos), Node's single event loop; every exit flushes the memory and the invocation snapshot first.
+- `crates/ctxroute-daemon/src/lanes.rs`: the listening ends: TCP port lane(s) with backlog 65535 or inherited sockets, and the kernel rendezvous (named pipe, Unix or abstract socket).
+- `crates/ctxroute-daemon/src/lib.rs`: the daemon's start (port of `main()` of http-server.js): refusals, lanes, the start line, rendezvous, own-code watch, signals, idle exit.
+- `crates/ctxroute-daemon/src/cli.rs`: `ctxroute daemon`: starts every lane, exit 1 on a refusal.
+- `crates/ctxroute-daemon/src/stale.rs`: the daemon never serves code that differs from the disk: its executable's digest recorded at start, compared on every action and on every kernel notice (exit 90).
+- `crates/ctxroute/tests/daemon_differential.rs`: twin daemons (Node and Rust) on test ports: answers byte for byte, lifecycle journals, duplicate start, taken port, two listeners and worker threads over one memory, a burst of 16 concurrent frames (multiset of answers, state left).
+- `crates/ctxroute/tests/real_daemon_bench.rs`: real actions (kept outside the repo) through Node's daemon and ours on the real corpus: equal answers, time, CPU and peak memory printed.
+- `crates/ctxroute/tests/real_replay.rs`: real harness actions (kept outside the repo) replayed into Node's gate and ours, resumable; equal answers, state and journal after every action.
+- `crates/ctxroute/tests/service_facts_shell.rs`: service-facts, check-json and free-port as processes against node -p and JSON.parse over the oracle.
+- `crates/ctxroute/tests/signal_exit.rs`: POSIX: SIGTERM ends the daemon cleanly (signal-exit line, exit 0).
+- `crates/ctxroute/tests/stale_code.rs`: a copy of the daemon: noise beside it is code-unchanged, the binary moved away is exit 90 with the snapshot written.
+- `crates/ctxroute-doctor-model/Cargo.toml`: manifest of the doctor decisions crate.
+- `crates/ctxroute-doctor-model/src/canary.rs`: port of src/canary.js: the verdict (alive, dead, undecidable) and the count of OUR marks of emitted shape (D47).
+- `crates/ctxroute-doctor-model/src/conformance.rs`: port of src/harness-conformance.js: required and optional capabilities, candidate keys, context keys, wrapUp support, share support.
+- `crates/ctxroute-doctor-model/src/deploy.rs`: port of src/deploy-pure.js and the drift, launch-argument and host-presence decisions of the doctor.
+- `crates/ctxroute-doctor-model/src/findings.rs`: the wiring findings: hooks wired, frame coherence, bandwidth, wired files, lane coherence.
+- `crates/ctxroute-doctor-model/src/hooks.rs`: the hooks the doctor expects and their sentences, templates filled once by splitting.
+- `crates/ctxroute-doctor-model/src/lib.rs`: the doctor's decisions with no I/O.
+- `crates/ctxroute-doctor-model/src/notice.rs`: the reduced-run notice, the Codex after-answer finding, the settings reader over injected effects.
+- `crates/ctxroute-doctor-model/src/scan.rs`: the wiring read as text, each regular expression reproduced unit for unit.
+- `crates/ctxroute-doctor-model/tests/canary_differential.rs`: src/canary.js against Node: constants, verdict over every value shape, sourceTag, countInjections over emitted and non-emitted labels.
+- `crates/ctxroute-doctor-model/tests/node_differential.rs`: generated wirings, payloads, addresses, launch arguments and a scripted filesystem equal Node.
+- `crates/ctxroute-endpoint/Cargo.toml`: manifest of the rendezvous crate.
+- `crates/ctxroute-endpoint/src/bind.rs`: port of src/kernel-bind.js: take the address, clear a dead socket file only when the kernel says nobody owns it.
+- `crates/ctxroute-endpoint/src/lib.rs`: port of src/kernel-endpoint.js: the address per kernel, its fingerprint, os.tmpdir(), the kernel form (D33).
+- `crates/ctxroute-endpoint/tests/endpoint_differential.rs`: address grid and every bind branch against Node.
+- `crates/ctxroute-explain/Cargo.toml`: manifest of the why / why-not introspection crate (binary ctxroute-explain).
+- `crates/ctxroute-explain/src/args.rs`: port of explain.js parseArgs: every flag read as Node reads it (--pressure included), the argument errors.
+- `crates/ctxroute-explain/src/diagnose.rs`: port of explain.js diagnose and testedContexts: one doc's verdict, each why-not from a probe on the real sources.
+- `crates/ctxroute-explain/src/lib.rs`: port of explain.js verdict, findDoc and main: collect_all then decide (a simulated window under --pressure, the tier of each tiered doc), fail-loud TOOL FAILURE.
+- `crates/ctxroute-explain/src/cli.rs`: `ctxroute explain`, the process: both streams whole, then the exit code.
+- `crates/ctxroute-explain/src/render.rs`: port of explain.js render and its --json report, line for line.
+- `crates/ctxroute/tests/explain_shell.rs`: explain as a process against Node on a throwaway fleet: every verdict, every flag (--pressure included), every exit-2 path.
+- `crates/ctxroute-frontmatter/Cargo.toml`: manifest of the frontmatter crate.
+- `crates/ctxroute-frontmatter/src/forms.rs`: operator forms (scope, exclude, keys, rank), response, note, match and rules declarations.
+- `crates/ctxroute-frontmatter/src/lib.rs`: port of src/frontmatter.js: module map and re-exports.
+- `crates/ctxroute-frontmatter/src/parse.rs`: the deliberate YAML subset reader (BOM, CRLF, blocks, lists, inline JSON, grouped forms).
+- `crates/ctxroute-frontmatter/src/registry.rs`: THE setting registry, take, pose and the setting errors.
+- `crates/ctxroute-frontmatter/src/validate.rs`: the file, MCP and session validators and the known keys.
+- `crates/ctxroute-frontmatter/tests/common/mod.rs`: value builders and the doc corpus walk (Node docs plus CTXROUTE_DOC_CORPUS).
+- `crates/ctxroute-frontmatter/tests/node_differential.rs`: parse and validators on every real doc and generated frontmatters, registry and forms, equal to Node.
+- `crates/ctxroute-gate/Cargo.toml`: manifest of the gate crate.
+- `crates/ctxroute-gate/src/badge.rs`: port of src/badge-label-pure.js: the delivered-doc badge name (pieces read their label, at most three names then +N).
+- `crates/ctxroute-gate/src/cascade.rs`: the single resolution point of every cascaded setting (entry, defaults.{source}, global, framework) and the target filter.
+- `crates/ctxroute-gate/src/decide.rs`: port of gate.decide: delivery, refusal with alternation, per-doc state, the two moments, cost watchers, gap, pressure tiers and lock.
+- `crates/ctxroute-gate/src/label.rs`: docLabel: the [source:] tag file name, else the first Markdown title cut at 40 units.
+- `crates/ctxroute-gate/src/lib.rs`: port of src/gate.js: the engine's single decision point.
+- `crates/ctxroute-gate/tests/badge_differential.rs`: the badge name and shortName equal Node's badge-label-pure.js on a generated grid.
+- `crates/ctxroute-gate/tests/cadence/cases.rs`: the cadence differential's cases: the Rust computation and the Node gate/model calls per cell.
+- `crates/ctxroute-gate/tests/cadence/domain.rs`: the ported domain of Node's cadence-differential.test.js (values, sessions, memories, filters, product).
+- `crates/ctxroute-gate/tests/cadence/mod.rs`: test support module of the cadence differential.
+- `crates/ctxroute-gate/tests/cadence_differential.rs`: the Rust gate equals Node's gate.js and cadence-spec.js on 99,253 exhaustive cases, pinned by SHA-256; the Rust model equals Node's word for word; the Rust gate equals the Rust model without Node.
+- `crates/ctxroute-gates/Cargo.toml`: manifest of the gates (dev tool, never shipped).
+- `crates/ctxroute-gates/src/address.rs`: G10 (every address written once, in its owner; the list derived from ctxroute-profile).
+- `crates/ctxroute-gates/src/budget.rs`: G8 (every time, disk-write and nested-loop line declared in GATE-BUDGETS.tsv, equal counts).
+- `crates/ctxroute-gates/src/compile.rs`: G4 (each unit built alone from zero within budget, incremental rebuild within budget), resumable under the 10 s per command through a record of measured units (D49).
+- `crates/ctxroute-gates/src/confine.rs`: G7 (unsafe only in the system crate) and G11 (process exit only in the shell crate).
+- `crates/ctxroute-gates/src/deps.rs`: G2 (zero external crate), G3 (zero procedural macro) and G19 (every library declares `doctest = false`: no empty rustdoc pass).
+- `crates/ctxroute-gates/src/english.rs`: G5 language half: runs tools/english-check.mjs, `unknown` without the Node repository.
+- `crates/ctxroute-gates/src/filemap.rs`: G14 (this map is exhaustive and has no dead line).
+- `crates/ctxroute-gates/src/language_doc.rs`: G24 (the maintainer's language doc, named by `CTXROUTE_LANGUAGE_DOC`: at most 2,800 characters, every word of `known_keys()`; absent = unknown, the probe refuses).
+- `crates/ctxroute-gates/src/ledger.rs`: G9 (parity ledger: well formed, ported lines proven by a test, complete against the Node repository).
+- `crates/ctxroute-gates/src/lexer.rs`: std-only Rust scanner: blanks comments and literals, counts code lines.
+- `crates/ctxroute-gates/src/listing.rs`: G17: a directory is listed only through `ctxroute_sys::dir::read_dir`, with a closed list of exceptions.
+- `crates/ctxroute-gates/src/lib.rs`: runs every gate; the `ci [--root <workspace>]` command line.
+- `crates/ctxroute-gates/src/main.rs`: `cargo gates` entry point and exit codes.
+- `crates/ctxroute-gates/src/numeric.rs`: G15: no untyped .sum()/.product() (an empty f64 sum is -0.0, Node gives +0).
+- `crates/ctxroute-gates/src/owners.rs`: G16: one owner per JS shape and for the differential harness; copies found by body, typed exceptions.
+- `crates/ctxroute-gates/src/report.rs`: one gate's verdict (zero examined is red).
+- `crates/ctxroute-gates/src/size.rs`: G1 (file and crate size ceilings, crate floor; each tests/*.rs is its own crate, a binary-only package has no floor, D95).
+- `crates/ctxroute-gates/src/text.rs`: G5 (ASCII English text, declared wire files only) and G6 (no machine address: any real IPv4, account paths; e-mails and private words are `assay gates`).
+- `crates/ctxroute-gates/src/twin.rs`: G18 model twin: a `*-spec` model depends on the JavaScript value only and shares no run of 12 code tokens with a crate it judges (port of Node's model-twin-gate; imports excluded; longest run reported).
+- `crates/ctxroute-gates/src/workspace.rs`: loads crates, lock file, file map, git's file list and every tracked text.
+- `crates/ctxroute-gates/tests/address.rs`: G10 seen red on a second writing and on a blind or missing owner.
+- `crates/ctxroute-gates/tests/budget.rs`: G8 seen red on undeclared, stale, dead and malformed entries.
+- `crates/ctxroute-gates/tests/compile.rs`: G4 seen red on a unit over budget, an empty record, an incomplete run and a slow rebuild; cargo artifact lines and the record read.
+- `crates/ctxroute-gates/tests/gates.rs`: G1, G2, G3, G7, G11, G14 seen red on a sabotaged input, green on a clean one.
+- `crates/ctxroute-gates/tests/language_doc.rs`: G24 seen red one character over the ceiling and on a missing word; the real doc judged when the environment names it.
+- `crates/ctxroute-gates/tests/ledger.rs`: G9 seen red on a malformed, duplicated, unproven or incomplete ledger.
+- `crates/ctxroute-gates/tests/owners.rs`: G16 seen red on renamed copies and a dead exception, green on the owners.
+- `crates/ctxroute-gates/tests/text.rs`: G5 and G6 seen red on sabotaged text, typed IPv4 exceptions.
+- `crates/ctxroute-gates/tests/twin.rs`: G18 seen red on a copied engine, an engine dependency, a model judging nothing and no model; green on a rewrite and on shared imports, comments and literals; bisection equals brute force. G19 seen red on a library without `doctest = false`.
+- `crates/ctxroute-hooks/Cargo.toml`: manifest of the hook bodies and shells crate.
+- `crates/ctxroute-hooks/src/canary_check.rs`: port of src/hooks/canary-check.js: the transcript's last 2 MiB, our emission counter, the verdict to state/canary.json (D47).
+- `crates/ctxroute-hooks/src/client.rs`: port of clientLane and LANE_FLAG from src/client-core.js: the --client lane switch.
+- `crates/ctxroute-hooks/src/daemon_ensure.rs`: port of src/hooks/daemon-ensure.js: ask the OS supervisor to start the daemon, the user notice on three facts, the kernel probe; runner and probe injected (D46).
+- `crates/ctxroute-hooks/src/gate.rs`: ports of src/hooks/doc-inject.js, src/hooks/codex-doc-inject.js and client-core's run: the PreToolUse gate shells, the client lane with its local fallback (D44).
+- `crates/ctxroute-hooks/src/guard.rs`: port of src/guard-core.js: classify a written doc by its folder and validate it with its corpus's validator (D38).
+- `crates/ctxroute-hooks/src/lib.rs`: the hook bodies and their shells.
+- `crates/ctxroute-hooks/src/cli.rs`: `ctxroute hook <name>`: deadline, stdin payload, the named shell, flushed print; an unknown name is refused (D39).
+- `crates/ctxroute-hooks/src/mod_endpoint.rs`: port of src/hooks/mod-endpoint.js: the URL the Claude Code mod asks once per session, or a journaled refusal (D45).
+- `crates/ctxroute-hooks/src/reset.rs`: port of src/hooks/ctxroute-reset.js: purge every per-scope store under its lock, then the owner (D42).
+- `crates/ctxroute-hooks/src/session.rs`: port of src/hooks/session-inject.js: the session corpus at every context start, through the emission queue (D43), its volume counted in cost- when a volume word is declared.
+- `crates/ctxroute-hooks/src/shells.rs`: ports of the hook shells: payload in, one shared body, the harness dialect out.
+- `crates/ctxroute-hooks/src/state_client.rs`: port of src/hooks/state-client.js: request and ask to the state owner (D40).
+- `crates/ctxroute-hooks/src/turn_count.rs`: port of src/hooks/turn-count.js: one tick per human turn, both lanes, the kernel-refusal notice once per session (D41).
+- `crates/ctxroute/tests/canary_check_shell.rs`: canary-check as a process against Node on twin seeded state dirs: every verdict, sub-agent scope, window edge, missing and bad input.
+- `crates/ctxroute-hooks/tests/daemon_ensure_differential.rs`: ensure against Node with a scripted runner on both sides (the real task never touched), and the kernel probe on a live and a closed port.
+- `crates/ctxroute/tests/gate_shells.rs`: both gate shells as processes against Node on twin state dirs: frames, refusal and alternation, the answer moment, the client lane live and refused, Codex's budget.
+- `crates/ctxroute-hooks/tests/guard_differential.rs`: the write guard against Node: each corpus, first broken path, fail-open paths, a refused docs folder.
+- `crates/ctxroute/tests/mod_endpoint_shell.rs`: mod-endpoint as a process against Node: default, declared and environment endpoints, unknown or missing harness, a refused endpoint.
+- `crates/ctxroute/tests/reset_shell.rs`: the reset as a process against Node on twin seeded state dirs, plus the owner purge request.
+- `crates/ctxroute/tests/session_shell.rs`: the session gate as a process against Node on twin state dirs over one session corpus, the volume count on both lanes included.
+- `crates/ctxroute-hooks/tests/state_client_differential.rs`: both clients against one scripted Node HTTP server: answers, cuts, hang-up, no server, what was sent.
+- `crates/ctxroute/tests/turn_count_shell.rs`: the turn counter as a process against Node: stdout, exit, state files and journal on twin state dirs.
+- `crates/ctxroute/tests/wrap_up_shells.rs`: both wrap-up recorders as processes against Node on twin state dirs at the debug level: observations, written paths, scopes, the option off, the window written for a context that counts its volume.
+- `crates/ctxroute/tests/wrap_up_stop_shell.rs`: wrap-up-stop as a process against Node with real judge programs: verdicts, contract input and perimeter, broken and overrunning judges (tree killed), overflow and the stream cap, messages, silent sensor, own deadline over a short default.
+- `crates/ctxroute/tests/write_guard_shells.rs`: both write-guard shells as processes against Node's hook files: stdout and exit code on the same stdin.
+- `crates/ctxroute-http/Cargo.toml`: manifest of the HTTP/1.1 crate.
+- `crates/ctxroute-http/src/client.rs`: one POST and its whole answer: content-length, chunked or end-of-stream framing, a cut answer is an error, bounded reads.
+- `crates/ctxroute-http/src/lib.rs`: HTTP/1.1 over a kernel stream, written here, no timer.
+- `crates/ctxroute-http/src/server.rs`: the server side of HTTP/1.1: one request (content-length or chunked, bounded body, 400/431), the 200 answer in Node's header order.
+- `crates/ctxroute-http/src/transport.rs`: the client end of a kernel rendezvous: Windows named pipe, Linux abstract or file socket.
+- `crates/ctxroute-invocations/Cargo.toml`: manifest of the per-invocation tables crate.
+- `crates/ctxroute-invocations/src/carryover.rs`: port of src/carryover-pure.js: unfinished invocations harvested once by the next one of the same scope.
+- `crates/ctxroute-invocations/src/collect.rs`: port of src/collect-scope-pure.js: one corpus collection per invocation, bounded by count and body characters.
+- `crates/ctxroute-invocations/src/freshness.rs`: port of src/freshness-scope-pure.js: the freshness check once per invocation.
+- `crates/ctxroute-invocations/src/guard.rs`: shared input guards (non-empty id, integer, ceiling fallback).
+- `crates/ctxroute-invocations/src/lib.rs`: the daemon's per-invocation tables with no I/O.
+- `crates/ctxroute-invocations/src/notice.rs`: port of src/delivery-notice-pure.js: complete and deferred delivery notices and their messages.
+- `crates/ctxroute-invocations/src/sequencer.rs`: port of src/frame-sequencer-pure.js: frames numbered by arrival per invocation.
+- `crates/ctxroute-invocations/src/snapshot.rs`: port of src/invocation-snapshot-pure.js: versioned encode, typed fail-closed decode, adopt in place.
+- `crates/ctxroute-invocations/src/split.rs`: port of src/split-scope-pure.js: length-prefixed canonical key (SHA-256, D22) and the split cache.
+- `crates/ctxroute-invocations/tests/node_differential.rs`: seeded replays of every table, the split key, notices, unserved and the snapshot equal Node.
+- `crates/ctxroute-journal/Cargo.toml`: manifest of the journal writer.
+- `crates/ctxroute-journal/src/lib.rs`: port of src/log.js: the Writer, live settings, the one append (D30).
+- `crates/ctxroute-journal/src/lifecycle.rs`: port of src/lifecycle-log.js: the daemon's closed always-on vocabulary.
+- `crates/ctxroute-journal/src/report.rs`: hook_error and daemon_error, one line per distinct failure and process.
+- `crates/ctxroute-journal/src/rotate.rs`: rotation by size under the .lock-log lock, decided again under it.
+- `crates/ctxroute-journal/tests/log_io_differential.rs`: the same script of journal calls in Node and Rust; answers and state directories equal.
+- `crates/ctxroute-jstext/src/uri.rs`: encodeURIComponent, a lone surrogate as an error where JavaScript throws URIError.
+- `crates/ctxroute-jsvalue/src/shape.rs`: the shared JS shapes: object literal, field read, template-literal JSON quote.
+- `crates/ctxroute-jsvalue/src/syntax.rs`: the message V8's JSON.parse throws for a refused text, byte for byte (D41).
+- `crates/ctxroute-jsvalue/tests/syntax_differential.rs`: syntax_message against V8 over the measured cases and every truncation, deletion and insertion of valid documents.
+- `crates/ctxroute-lint/Cargo.toml`: manifest of the fleet audits crate.
+- `crates/ctxroute-lint/src/collisions.rs`: port of src/collisions.js: rule crossings sorted into three levels, never a gate.
+- `crates/ctxroute-lint/src/docfacts.rs`: port of src/docfacts.js: AUTO doc blocks extracted, verified (anti-dormancy) and regenerated.
+- `crates/ctxroute-lint/src/fleet.rs`: port of src/lint.js: fleet findings (validation delegated), level filter, scream.
+- `crates/ctxroute-lint/src/lib.rs`: the fleet audits with no I/O.
+- `crates/ctxroute-lint/src/reach.rs`: port of src/scope-reach-pure.js: scope patterns, anchored tool names, collisions with a name.
+- `crates/ctxroute-lint/tests/node_differential.rs`: collisions over a generated rule set, docfacts, reach and the fleet lint equal Node.
+- `crates/ctxroute-lock/Cargo.toml`: manifest of the lock crate.
+- `crates/ctxroute-lock/src/lib.rs`: port of src/lock.js: the atomic lock directory, the holder pid, the kernel's word on its death (D29).
+- `crates/ctxroute-lock/tests/lock_contract.rs`: Rust and Node contend for the same lock directories; no increment lost across both.
+- `crates/ctxroute-log/Cargo.toml`: manifest of the journals crate.
+- `crates/ctxroute-log/src/journals.rs`: port of src/log-journals-pure.js: the closed registry of journals and the worst case.
+- `crates/ctxroute-log/src/lib.rs`: the journals' decisions with no I/O.
+- `crates/ctxroute-log/src/lifecycle.rs`: port of src/lifecycle-log-pure.js: the daemon's lifecycle vocabulary, stall and loop predicates, socket cut.
+- `crates/ctxroute-log/src/settings.rs`: port of src/log-pure.js: logging setting, line format, rotation plan.
+- `crates/ctxroute-log/tests/node_differential.rs`: the journals' decisions equal Node.
+- `crates/ctxroute-lru/Cargo.toml`: manifest of the ordered-map crate.
+- `crates/ctxroute-lru/src/lib.rs`: insertion-ordered map with O(log N) move-to-end, in-place replace and pop-oldest (the JS Map used as an LRU).
+- `crates/ctxroute-jsops/Cargo.toml`: manifest of the ECMAScript operations crate.
+- `crates/ctxroute-jsops/src/lib.rs`: truthiness, String(), join, ===, SameValueZero, includes, Number.isInteger, v[key] on own data (decision D18).
+- `crates/ctxroute-jsops/src/number.rs`: Number() with the StringToNumber grammar and correctly rounded radix integers.
+- `crates/ctxroute-jsops/tests/node_differential.rs`: every conversion, property read and equality pair equal to Node.
+- `crates/ctxroute-jstext/Cargo.toml`: manifest of the JS string crate.
+- `crates/ctxroute-jstext/src/case.rs`: toLowerCase / toUpperCase, lone surrogates kept, Final_Sigma.
+- `crates/ctxroute-jstext/src/lib.rs`: JsStr (UTF-16 code units), conversions at the edge only.
+- `crates/ctxroute-jstext/src/ops.rs`: slice, substring, indexOf, lastIndexOf, includes, startsWith, endsWith, split, join.
+- `crates/ctxroute-jstext/src/space.rs`: trim with the ECMAScript whitespace set.
+- `crates/ctxroute-jstext/tests/node_differential.rs`: case mapping of every code point, whitespace of every code unit, Final_Sigma, equal to Node.
+- `crates/ctxroute-jstext/tests/ops.rs`: the ECMAScript index rules on their edge cases.
+- `crates/ctxroute-jsvalue/Cargo.toml`: manifest of the JS value and JSON crate.
+- `crates/ctxroute-jsvalue/src/lib.rs`: JsValue (undefined, null, bool, number, string, array, object) and accessors.
+- `crates/ctxroute-jsvalue/src/number.rs`: Number toString (ECMAScript layout over Rust's shortest digits).
+- `crates/ctxroute-jsvalue/src/object.rs`: JsObject with the JS own-key order (array indexes first, then insertion order), insert and delete.
+- `crates/ctxroute-jsvalue/src/parse.rs`: JSON.parse, iterative, strict grammar, lone surrogates kept, last duplicate wins.
+- `crates/ctxroute-jsvalue/src/stringify.rs`: JSON.stringify with optional indent, well-formed escapes.
+- `crates/ctxroute-jsvalue/tests/node_differential.rs`: Number toString on 200,000 doubles and JSON round trips of the Node corpus and edge texts, equal to Node.
+- `crates/ctxroute-lib/Cargo.toml`: manifest of the shared pure decisions crate.
+- `crates/ctxroute-lib/src/args.rs`: wiring arguments: --frame/--frames, --harness, --budget.
+- `crates/ctxroute-lib/src/config.rs`: threshold, mode, switches, target filter, cadence decision, MCP doc candidates.
+- `crates/ctxroute-lib/src/ids.rs`: session and scope ids, MCP server and tool names, safe path segments, dotted reads.
+- `crates/ctxroute-lib/src/lib.rs`: port of src/lib-pure.js: badges, after-answer moment, refusal notice, re-exports.
+- `crates/ctxroute-lib/tests/node_differential.rs`: every lib-pure.js function equal to Node on single values, every pair, configs and argv.
+- `crates/ctxroute-oracle/Cargo.toml`: manifest of the oracle driver (dev crate, never shipped).
+- `crates/ctxroute-oracle/src/envelope.rs`: tagged envelope for undefined, NaN, infinities, -0 and dollar keys.
+- `crates/ctxroute-oracle/src/lib.rs`: spawns oracle/serve.mjs and calls Node functions over JSON lines; deep SameValue (`same`, `assert_same!`).
+- `crates/ctxroute-oracle/src/testkit.rs`: the shared differential harness: JSON cases and the Judge with distinct-answer floors.
+- `crates/ctxroute-oracle/tests/wire.rs`: every tricky value survives the round trip; unknown calls are refused.
+- `crates/ctxroute-paths/Cargo.toml`: manifest of the addresses crate.
+- `crates/ctxroute-paths/src/absolute.rs`: Node's path.isAbsolute, win32 and posix rules, and the native one.
+- `crates/ctxroute-paths/src/declared.rs`: port of src/declared-paths-pure.js: declared directories, listening endpoint, config flag, OS-conventional config file.
+- `crates/ctxroute-paths/src/lib.rs`: every runtime address of ctxroute, declared once.
+- `crates/ctxroute-paths/src/nodepath/mod.rs`: Node's path module ported from the sources embedded in Node v22.23.4: normalizeString, reserved device names, shared helpers.
+- `crates/ctxroute-paths/src/nodepath/posix.rs`: the posix rule: join, normalize, resolve with an injected cwd.
+- `crates/ctxroute-paths/src/nodepath/win32.rs`: the win32 rule: join, normalize, resolve with UNC and device roots and injected drive cwds.
+- `crates/ctxroute-paths/src/runtime/mod.rs`: port of src/paths.js: the Host (environment, argv, home, root, cwd, disk), config address, declared directories, http settings.
+- `crates/ctxroute-paths/src/runtime/roots.rs`: the harness roots registry, absolute accessors and published labels.
+- `crates/ctxroute-paths/src/runtime/steering.rs`: the git common directory and the steering journals, the gitdir line read as Node's regex does.
+- `crates/ctxroute-paths/tests/node_differential.rs`: isAbsolute and the declared addresses equal Node under both path rules.
+- `crates/ctxroute-paths/tests/nodepath_differential.rs`: join, normalize and resolve equal Node on every pair of a domain of path atoms, both rules.
+- `crates/ctxroute-paths/tests/runtime_differential.rs`: every runtime address equals src/paths.js on a real throwaway tree under the same environment and argv.
+- `crates/ctxroute-pretool/Cargo.toml`: manifest of the PreToolUse body crate.
+- `crates/ctxroute-pretool/src/emission.rs`: port of src/emission-core.js: the agent's queue, the split into frames, the emission counter (D36).
+- `crates/ctxroute-pretool/src/lib.rs`: the PreToolUse body every gate shell shares.
+- `crates/ctxroute-pretool/src/meter.rs`: the volume count of one context (store cost-): read with the compaction window, add under the lock, add on the lock-less path.
+- `crates/ctxroute-pretool/src/options.rs`: what a caller of the PreToolUse body declares (memos, frames, identity, carryover hooks) and the store prefixes it owns.
+- `crates/ctxroute-pretool/src/output.rs`: ports of denyOutput, noticeOutput, afterOutput and modOutput from src/pretool-core.js: one copy of each output form.
+- `crates/ctxroute-pretool/src/run.rs`: port of src/pretool-core.js: collect, decide under the injection lock, emit, badge composed once, lock-less fallback (D37), the window share, the whole delivered volume counted, cost-lost and tier-crossed.
+- `crates/ctxroute-pretool/tests/emission_differential.rs`: queue, carried segments, counter and frame index against Node on the real disk store.
+- `crates/ctxroute-pretool/tests/run_differential.rs`: the PreToolUse body against Node over a real corpus: cadence, refusal, frames, carry-over, filter and category badges, cost meter, lock-less path, pressure (window share, tier crossing, a count the lock refused).
+- `crates/ctxroute-profile/Cargo.toml`: manifest of the harness dialect and routes crate.
+- `crates/ctxroute-profile/src/derived.rs`: port of src/derived-observables.js (the cd registry: commandCwd, commandPaths).
+- `crates/ctxroute-profile/src/export.rs`: the three modules' exports as JS values, for the differential and printing tools.
+- `crates/ctxroute-profile/src/harness.rs`: port of src/harness-profile.js (the harness dialect as data, CHARS_PER_TOKEN included).
+- `crates/ctxroute-profile/src/lib.rs`: re-exports and the protocol routes (port of src/protocol-routes-pure.js).
+- `crates/ctxroute-profile/tests/node_differential.rs`: exported tables and 2,880 generated shell commands equal to Node.
+- `crates/ctxroute-routes/Cargo.toml`: manifest of the request-handling crate.
+- `crates/ctxroute-routes/src/lib.rs`: the engine of one request (port of `handle()`): routes, mod lane refusal, frame sequencer, notices, carryover, the collect and split memos.
+- `crates/ctxroute-routes/src/routes.rs`: the purge, turn and emit routes.
+- `crates/ctxroute-routes/src/url.rs`: route, query parameters, frame coordinates and declared harness read from a request URL.
+- `crates/ctxroute-sha256/Cargo.toml`: manifest of the SHA-256 crate.
+- `crates/ctxroute-sha256/src/lib.rs`: SHA-256 (FIPS 180-4), streaming and one-shot, hex like Node's digest('hex').
+- `crates/ctxroute-sha256/tests/node_differential.rs`: equal to Node's crypto on every length from 0 to 1,100 bytes.
+- `crates/ctxroute-sha256/tests/vectors.rs`: official FIPS 180-4 vectors and streaming equal to one-shot at every block boundary.
+- `crates/ctxroute-shell/Cargo.toml`: manifest of the hook I/O edge crate.
+- `crates/ctxroute-shell/src/deadline.rs`: port of src/deadline.js: the anti-zombie deadline, exit 0 after a best-effort on_expire.
+- `crates/ctxroute-shell/src/lib.rs`: ports of src/stdin-json.js and src/stdout-exit.js: the payload read and the exit once printed bytes have left (D34).
+- `crates/ctxroute-shell/tests/process_contract.rs`: deadline, large print, exit code and stdin payloads as real processes against Node's modules.
+- `crates/ctxroute-store/Cargo.toml`: manifest of the state store crate.
+- `crates/ctxroute-store/src/disk.rs`: port of src/session-store.js: one JSON file per key, written by temporary file and rename.
+- `crates/ctxroute-store/src/eviction.rs`: port of src/state-eviction.js: the sweep that bounds state/.
+- `crates/ctxroute-store/src/lib.rs`: the per-scope state on disk and in the daemon's memory.
+- `crates/ctxroute-store/src/memory.rs`: port of src/memory-store.js: the daemon's memory, its snapshot, write-through of durable keys (D31).
+- `crates/ctxroute-store/src/resolve.rs`: port of src/store-resolve.js: a backend name gives the store and its lock together; lock addresses from the registry.
+- `crates/ctxroute-store/src/turn.rs`: port of src/turn-core.js: the turn increment.
+- `crates/ctxroute-store/tests/store_io_differential.rs`: the same script of store calls in Node and Rust; answers and state directories equal.
+- `crates/ctxroute-store-model/Cargo.toml`: manifest of the store model crate.
+- `crates/ctxroute-store-model/src/eviction.rs`: port of src/state-eviction-pure.js: the disk eviction plan (age for ephemeral and scratch files, count ceilings, oldest first).
+- `crates/ctxroute-store-model/src/lib.rs`: the state store's decisions with no I/O.
+- `crates/ctxroute-store-model/src/memory.rs`: port of src/memory-store-pure.js: bounded durable and ephemeral LRU maps, ephemeral byte ceiling, adopt, purge.
+- `crates/ctxroute-store-model/src/stores.rs`: the registry of per-scope state stores (prefix, lock class, durability).
+- `crates/ctxroute-store-model/tests/node_differential.rs`: seeded operation replays, helpers and the eviction grid equal Node's store model.
+- `crates/ctxroute-sys/Cargo.toml`: manifest of the system crate.
+- `crates/ctxroute-sys/src/lib.rs`: the safe OS facts: pid_is_dead, own_peak_memory, connect_pipe, wait_child.
+- `crates/ctxroute-sys/src/net_unix.rs`: Unix listening sockets: TCP with an explicit backlog, inherited descriptors, signals through a self-pipe, the kernel version.
+- `crates/ctxroute-sys/src/net_windows.rs`: Windows listening ends: TCP with an explicit backlog, the first named-pipe instance, console control signals, the product name.
+- `crates/ctxroute-sys/src/unix.rs`: Linux and macOS declarations (kill, /proc/self/status).
+- `crates/ctxroute-sys/src/watch.rs`: DirWatch, the kernel's notification that a directory changed (Windows, Linux, macOS), read without waiting (D32), or waited for with a bound (the doctor's rename window).
+- `crates/ctxroute-sys/src/windows.rs`: Windows declarations (OpenProcess, GetExitCodeProcess, K32GetProcessMemoryInfo, WaitNamedPipeW, WaitForSingleObject).
+- `crates/ctxroute-sys/tests/backlog.rs`: the listening queue is as deep as declared: 400 connections queued with nobody accepting (Windows past its plain cap of 200).
+- `crates/ctxroute-sys/tests/node_differential.rs`: pid_is_dead equal to Node's process.kill(pid, 0); peak memory measured.
+- `crates/ctxroute-wrapup-io/Cargo.toml`: manifest of the wrapUp I/O crate.
+- `crates/ctxroute-wrapup-io/src/judge_runner.rs`: port of src/judge-runner.js: the adopter's judges as argument vectors without a shell, in parallel, contract JSON on stdin, each stream capped at 1 MiB with the cut said, the bound killing the whole tree and answering at once.
+- `crates/ctxroute-wrapup-io/src/lib.rs`: the I/O of the wrapUp option (recorders, judge runner, end-of-turn shell); the decisions stay in ctxroute-wrapup.
+- `crates/ctxroute-wrapup-io/src/wrap_up.rs`: ports of src/hooks/wrap-up-observe.js and src/hooks/wrap-up-touch.js: the window observation and the files the session wrote, each under its key's lock (D48); the window also when the context counts its volume.
+- `crates/ctxroute-wrapup-io/src/wrap_up_stop.rs`: port of src/hooks/wrap-up-stop.js: the end-of-turn refusal of the wrapUp option (judges outside the lock, decision under it, overflow report with eviction, silent-sensor notice said once) and its shell, with its own 570 s deadline.
+- `mods/ctxroute-gate/.claude-plugin/plugin.json`: the Claude Code mod's manifest (the gate in one whole answer per tool call).
+- `mods/ctxroute-gate/hooks/hooks.json`: the mod's hook module declaration.
+- `mods/ctxroute-gate/hooks/register.test.ts`: the mod's cells under `claude plugin test` (zero model, zero token).
+- `mods/ctxroute-gate/hooks/register.ts`: the mod: asks the endpoint once per session, POSTs the PreToolUse payload to the `/mod` route, any doubt leaves the frames serving.
+- `mods/ctxroute-gate/tsconfig.json`: the mod's TypeScript settings.
+- `mods/hermes-gate/.gitignore`: keeps the Hermes plugin's Python caches out of the tree.
+- `mods/hermes-gate/__init__.py`: the Hermes agent plugin: runs the gate and guard hooks on Hermes' tool events.
+- `mods/hermes-gate/plugin.yaml`: the Hermes plugin's manifest.
+- `mods/hermes-gate/test_gate.py`: the Hermes plugin's cells.
+- `mods/wrap-up-sensor/.claude-plugin/plugin.json`: the context sensor mod's manifest (option `wrapUp`).
+- `mods/wrap-up-sensor/hooks/hooks.json`: the sensor's hook module declaration.
+- `mods/wrap-up-sensor/hooks/register.test.ts`: the sensor's cells under `claude plugin test`.
+- `mods/wrap-up-sensor/hooks/register.ts`: the sensor: hands each moved context fill to the wrap-up observer, never decides.
+- `mods/wrap-up-sensor/tsconfig.json`: the sensor's TypeScript settings.
+- `oracle/serve.mjs`: the Node oracle: closed call table, JSON lines over stdin and stdout, tagged envelope.
+- `service/README.md`: the OS units of the HTTP lane: what each OS supervises, how to install, verify and remove them.
+- `service/com.ctxroute.http.eager.plist`: macOS launchd agent, eager model (the daemon binds its own sockets).
+- `service/com.ctxroute.http.plist`: macOS launchd agent, socket-activated through the shim.
+- `service/ctxroute-adapter.task.xml`: Windows task that keeps the loopback adapter's address reconciled.
+- `service/ctxroute-bin.ps1`: the ONE rule naming the shipped binary for the Windows service scripts (explicit, CTXROUTE_BIN, clone release build).
+- `service/ctxroute-bin.sh`: the ONE rule naming the shipped binary for the POSIX service scripts (CTXROUTE_BIN, clone release build), sourced never run.
+- `service/ctxroute-http.service`: Linux systemd user service of the daemon (socket-activated).
+- `service/ctxroute-http.socket`: Linux systemd user socket(s), derived from the configuration at install time.
+- `service/ctxroute-http.task.xml`: Windows task of the daemon (eager model, restarted on exit codes by an event trigger).
+- `service/hidden-launch.vbs`: starts the daemon without a console window on Windows and returns its exit code.
+- `service/install-linux.sh`: installs or removes the Linux units, substituting every machine value on the fly.
+- `service/install-macos.sh`: installs or removes the macOS agent and its socket shim.
+- `service/install-windows.ps1`: installs or removes the Windows tasks and the loopback adapter address.
+- `service/launchd-socket-shim.c`: macOS shim: takes launchd's sockets and execs the daemon with the systemd protocol.
+- `service/reconcile-adapter-windows.ps1`: puts the loopback adapter's declared address back when Windows drops it.
+- `service/verify-responds.sh`: proof that the installed daemon ANSWERS a real request.
+- `service/verify-window.sh`: proof that no window opens when the daemon starts.
+- `tools/assay-crates.sh`: plays the tests of each named crate, one cargo call per crate, and reports them in assay's runner protocol (green/red and duration per crate).
+- `tools/english-check.mjs`: comments, docs and commit messages judged English by the Node repository's own detector (eld) and verdict.
+- `tools/ci-probe.sh`: the three-OS proof of unreleased work, the only way it reaches the public repository: refuses without the private list, with uncommitted changes, or with a red gate or a finding of `assay gates` (personal data, both repositories); pushes two parentless commits over two probe branches that stay (each push overwrites them).
+- `tools/compile-in-ram.ps1`: optional wrapper: one build at a time on a RAM disk, under a kernel mutex and a time budget.
+- `crates/ctxroute-match/Cargo.toml`: manifest of the match crate.
+- `crates/ctxroute-match/src/keys.rs`: `keys` decisions per axis, their composition and the filter cascade (inheritFilters, triggerKeys).
+- `crates/ctxroute-match/src/lib.rs`: port of src/sources/file.js: norm, scope groups, filters (exists / for-all-not), shouldSkip.
+- `crates/ctxroute-match/src/response.rs`: port of src/response-pure.js: JSON-unfolded answer texts and the response refusal.
+- `crates/ctxroute-match/src/values.rs`: key values, the bounded text walk (depth and size reported) and patch-header paths.
+- `crates/ctxroute-match/tests/node_differential.rs`: each public match function equals Node's (keys, cascade, text walk, paths, response, payload shapes).
+- `crates/ctxroute-match/tests/spec_differential.rs`: exhaustive file-source domain (883,386 cases): Rust == Node engine == language-spec.
+- `crates/ctxroute-jsops/src/collate.rs`: localeCompare as Node runs it (ICU root order, three levels), ASCII and Latin-1 letters.
+- `crates/ctxroute-sources/Cargo.toml`: manifest of the sources crate.
+- `crates/ctxroute-sources/src/lib.rs`: module map of the tool, mcp, skill and session sources and the loader; declFor.
+- `crates/ctxroute-sources/src/loader.rs`: port of src/loader.js: frontmatter corpus to ordered rules (rank, then doc id).
+- `crates/ctxroute-sources/src/mcp.rs`: port of src/sources/mcp.js: the MCP doc candidates, global to specific.
+- `crates/ctxroute-sources/src/session.rs`: port of src/sources/session.js: the session corpus in locale order.
+- `crates/ctxroute-sources/src/skill.rs`: port of src/sources/skill.js: skills by perimeter on file, servers and tool dimensions.
+- `crates/ctxroute-sources/src/tool.rs`: port of src/sources/tool.js: docs naming the exact tool, wildcard for named tools only.
+- `crates/ctxroute-sources/tests/corpus_differential.rs`: loader, selections and session docs equal Node on the real corpus and generated shapes.
+- `crates/ctxroute-sources/tests/node_differential.rs`: skill, tool and mcp functions equal Node on malformed configs and payloads.
+- `crates/ctxroute-sources/tests/spec_differential.rs`: tool, mcp and skill exhaustive domains: Rust == Node engine == language-spec.
+- `crates/ctxroute-specdomain/Cargo.toml`: manifest of the test-support crate.
+- `crates/ctxroute-specdomain/src/corpus.rs`: the real doc corpus walk (Node docs/ plus CTXROUTE_DOC_CORPUS).
+- `crates/ctxroute-specdomain/src/file.rs`: the file-source exhaustive domain (gestures and rules) copied from the Node test.
+- `crates/ctxroute-specdomain/src/lib.rs`: shared builders, atoms and the SHA-256 pin of the Node spec-differential test.
+- `crates/ctxroute-specdomain/src/sources.rs`: the tool, mcp and skill exhaustive domains copied from the Node test.
+- `crates/ctxroute-match/src/select.rs`: matchingDocs: a RuleSet compiled once per corpus, candidates built once per gesture.
+- `crates/ctxroute-budget/Cargo.toml`: manifest of the budget crate.
+- `crates/ctxroute-budget/src/frames.rs`: N frames per call: chunking, greedy packing, the last frame's deferred notice, frame capacity.
+- `crates/ctxroute-budget/src/ids.rs`: chunk ids (base doc, j/m part, badge suffix) and the deferred queue order.
+- `crates/ctxroute-budget/src/lib.rs`: port of src/budget.js: Segment (key order kept), seal envelope, fingerprint, deferred notice.
+- `crates/ctxroute-budget/src/plan.rs`: one sealed block: bare under half the budget, else the largest prefix that fits.
+- `crates/ctxroute-budget/tests/node_differential.rs`: plans, frames, chunks, ids and exact-fit boundaries equal Node's budget.js.
+- `crates/ctxroute-sys/tests/watch.rs`: the kernel reports a created, rewritten, removed and renamed-over file, a quiet directory reads quiet, and a bounded wait ends on the signal or its bound.
+- `crates/ctxroute-time/Cargo.toml`: manifest of the clock crate.
+- `crates/ctxroute-time/src/lib.rs`: Date.now and Date.prototype.toISOString, the one instant format of every journal and store.
+- `crates/ctxroute-time/tests/iso_differential.rs`: toISOString equals Node over the calendar's edge days and a dense sweep.
+- `crates/ctxroute-wiring-cli/Cargo.toml`: manifest of the guarded writers crate (one binary, the tool named first).
+- `crates/ctxroute-wiring-cli/src/address.rs`: port of service/declare-http-address.js: http.host declared once, only into a silent configuration.
+- `crates/ctxroute-wiring-cli/src/fsmsg.rs`: Node's err.message for the file-system failures the writers name, and the backup instant.
+- `crates/ctxroute-wiring-cli/src/generate.rs`: port of tools/wiring-generate.js: machine facts measured, then --out, --document or --write.
+- `crates/ctxroute-wiring-cli/src/lib.rs`: the tool table, its dispatch and each tool's refusal prefix.
+- `crates/ctxroute-wiring-cli/src/cli.rs`: `ctxroute wiring <tool>`, the process: both streams whole, then exit 0 or 2.
+- `crates/ctxroute-wiring-cli/src/splice_write.rs`: the guarded splice of wiring-generate --write: backup, atomic write, re-read, restore.
+- `crates/ctxroute-wiring-cli/src/units.rs`: port of service/render-units.js: an installed unit's sockets rendered behind the four guards.
+- `crates/ctxroute-wiring-cli/src/units_pure.rs`: port of service/render-units-pure.js: systemd ListenStream block and launchd Listeners array.
+- `crates/ctxroute/tests/guarded_writers_shell.rs`: render-units and declare-http-address as processes against Node, files compared byte for byte.
+- `crates/ctxroute/tests/wiring_generate_shell.rs`: wiring-generate as a process against Node: emit, refuse, splice a throwaway settings file.
+- `crates/ctxroute-wiring/Cargo.toml`: manifest of the wiring generator decisions crate.
+- `crates/ctxroute-wiring/src/coords.rs`: frame coordinates (argv and query writings, one reader), gate frames, missing bounds, segment mentions.
+- `crates/ctxroute-wiring/src/dialect.rs`: port of src/wiring-dialect.js validation: the harness dialect (format, events, layout, write mode) and the splice obstacle.
+- `crates/ctxroute-wiring/src/js.rs`: the JS shapes the wiring modules read and write, and the two named-refusal prefixes.
+- `crates/ctxroute-wiring/src/lib.rs`: the wiring generator decisions with no I/O.
+- `crates/ctxroute-wiring/src/manifest.rs`: known events, the gate bound and its profile-derived ceiling, the gate transport, module path checks.
+- `crates/ctxroute-wiring/src/plan.rs`: port of plan in src/wiring-plan.js: manifest and machine facts to the exact declarations.
+- `crates/ctxroute-wiring/src/render.rs`: declarations to a harness document (blocks or flat, per-event container) and its serialization.
+- `crates/ctxroute-wiring/src/splice.rs`: port of splice and byBlock: our declarations replaced inside a wiring we do not own, suspects reported.
+- `crates/ctxroute-wiring/src/toml.rs`: the TOML subset writer (bare keys, plain strings, tables, arrays of tables), refusing anything else.
+- `crates/ctxroute-wiring/tests/node_differential.rs`: plan, splice, coordinates, dialect, render and serialize equal Node on the real manifests and one mutation per refusal.
+- `crates/ctxroute-wrapup/Cargo.toml`: manifest of the wrapUp decision crate.
+- `crates/ctxroute-wrapup/src/js.rs`: the JS shapes the decision reads and writes (plain object, integer range, object spread).
+- `crates/ctxroute-wrapup/src/lib.rs`: the wrapUp decision with no I/O (port of src/wrap-up-pure.js).
+- `crates/ctxroute-wrapup/src/observe.rs`: the context observation, when a turn is due, the silent-sensor witness and its notice.
+- `crates/ctxroute-wrapup/src/settings.rs`: the wrapUp settings, refused whole on any problem, and the default message.
+- `crates/ctxroute-wrapup/src/touched.rs`: the files a session wrote (bounded), the judges in perimeter, the judge input (contract v2).
+- `crates/ctxroute-wrapup/src/verdict.rs`: run to verdict, decide (block, release, settle), the refusal text and its cut, report eviction.
+- `crates/ctxroute-wrapup/tests/node_differential.rs`: every wrapUp function and constant equals Node over grids, with distinct-answer floors.
+- `tools/run-tests.ps1`: runs the workspace's test executables (listed by cargo) in slices under a wall-clock budget and resumes where the last slice stopped; a cut executable is "resume", never "failed".

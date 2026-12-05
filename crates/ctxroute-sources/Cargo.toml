@@ -1,0 +1,21 @@
+[package]
+name = "ctxroute-sources"
+description = "The tool, mcp and skill matching sources: which docs a gesture selects beyond the file source."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-match = { path = "../ctxroute-match" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-specdomain = { path = "../ctxroute-specdomain" }

@@ -1,0 +1,16 @@
+[package]
+name = "ctxroute-jsops"
+description = "ECMAScript operations over JSON values: truthiness, String(), Number(), ===, includes, v[key]."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

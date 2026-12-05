@@ -1,0 +1,17 @@
+[package]
+name = "ctxroute-lib"
+description = "The engine's shared pure decisions: scope keys, MCP names and doc candidates, switches, wiring arguments, badges."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

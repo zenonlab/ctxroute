@@ -1,0 +1,14 @@
+[package]
+name = "ctxroute-time"
+description = "Instants as Node writes them: Date.now and toISOString."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dev-dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-oracle = { path = "../ctxroute-oracle" }

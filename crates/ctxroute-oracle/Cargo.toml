@@ -1,0 +1,13 @@
+[package]
+name = "ctxroute-oracle"
+description = "Dev crate: drives the Node version as the oracle of every Rust differential."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }

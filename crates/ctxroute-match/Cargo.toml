@@ -1,0 +1,21 @@
+[package]
+name = "ctxroute-match"
+description = "Which file docs a gesture selects (match, scope, exclude, keys) and what a tool's answer offers response."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jstext = { path = "../ctxroute-jstext" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-profile = { path = "../ctxroute-profile" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-specdomain = { path = "../ctxroute-specdomain" }

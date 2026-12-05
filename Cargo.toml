@@ -1,0 +1,17 @@
+# ctxroute in Rust: one workspace of many small crates (one idea per crate), so that a change
+# recompiles only what depends on it and independent crates build in parallel.
+# WARNING: ZERO external crates (decision D1): `cargo gates` (G2) fails if Cargo.lock lists any package
+# that is not a workspace member.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.99"
+
+# Fast edit-compile loop (decision D15): line tables only, enough for backtraces, far less to write.
+[profile.dev]
+debug = "line-tables-only"

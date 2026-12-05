@@ -1,0 +1,27 @@
+[package]
+name = "ctxroute-adapters"
+description = "The source registry and the collection the gate and explain share."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-corpus = { path = "../ctxroute-corpus" }
+ctxroute-cost = { path = "../ctxroute-cost" }
+ctxroute-frontmatter = { path = "../ctxroute-frontmatter" }
+ctxroute-gate = { path = "../ctxroute-gate" }
+ctxroute-journal = { path = "../ctxroute-journal" }
+ctxroute-jsops = { path = "../ctxroute-jsops" }
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lib = { path = "../ctxroute-lib" }
+ctxroute-match = { path = "../ctxroute-match" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-sources = { path = "../ctxroute-sources" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }
+ctxroute-sys = { path = "../ctxroute-sys" }

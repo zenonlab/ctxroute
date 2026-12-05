@@ -1,0 +1,16 @@
+[package]
+name = "ctxroute-category"
+description = "`category`: who is acting (declared and derived identity) and what a declaration requires."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

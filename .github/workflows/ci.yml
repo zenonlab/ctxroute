@@ -1,0 +1,86 @@
+# G13: the whole local CI on the three OSes. The workflow only CALLS the local commands
+# (`cargo gates`, `cargo test`); it holds no logic of its own.
+# WARNING: zero third-party action, by construction: the repository is fetched with plain git, so
+# no code we do not own ever runs on our content (nothing to pin, nothing that can move).
+name: ci
+on:
+  push:
+    branches: [master, ci-probe-rust]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The run's own token authenticates every fetch: a private repository refuses an anonymous
+      # one, and a public one accepts both. It never leaves the step's environment.
+      - name: fetch the commit under test
+        shell: bash
+        env:
+          RUN_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$RUN_TOKEN" | base64 | tr -d '\n')"
+          git init -q .
+          git -c http.extraheader="$auth" fetch -q --depth 1 "${{ github.server_url }}/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      # The differential tests compare against the Node implementation, which ships with zero
+      # runtime dependency; the English gate loads its language detector from the oracle's
+      # devDependencies, so they are installed from its lockfile (scripts disabled).
+      # WARNING: NODE_ORACLE_REF MUST name the Node commit the port is proven against locally;
+      # another revision compares against a different behaviour and its red or green means nothing.
+      # The oracle runs on the Node release production ran, never on the runner's own: Node 24
+      # changed readline's line ends (U+2028/U+2029) and Unicode case tables, and 6 differentials
+      # compared the port with a behaviour production never had (measured 2026-11-27).
+      # From nodejs.org, checked against its published SHA-256 list: no third-party code runs.
+      - name: the oracle's Node
+        shell: bash
+        env:
+          NODE_ORACLE_NODE: v22.23.4
+        run: |
+          case "$(uname -m)" in x86_64|amd64) arch=x64 ;; arm64|aarch64) arch=arm64 ;; *) echo "REFUSED: unknown CPU $(uname -m)" >&2; exit 1 ;; esac
+          case "$RUNNER_OS" in
+            Linux) name="node-$NODE_ORACLE_NODE-linux-$arch"; file="$name.tar.xz"; bin="$name/bin" ;;
+            macOS) name="node-$NODE_ORACLE_NODE-darwin-$arch"; file="$name.tar.gz"; bin="$name/bin" ;;
+            Windows) name="node-$NODE_ORACLE_NODE-win-$arch"; file="$name.zip"; bin="$name" ;;
+          esac
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o "$file" "https://nodejs.org/dist/$NODE_ORACLE_NODE/$file"
+          curl -fsSL -o SHASUMS256.txt "https://nodejs.org/dist/$NODE_ORACLE_NODE/SHASUMS256.txt"
+          want=$(grep " $file\$" SHASUMS256.txt | cut -d' ' -f1)
+          got=$( (sha256sum "$file" 2>/dev/null || shasum -a 256 "$file") | cut -d' ' -f1)
+          if [ -z "$want" ] || [ "$want" != "$got" ]; then echo "REFUSED: $file does not match nodejs.org's SHA-256" >&2; exit 1; fi
+          case "$file" in *.zip) unzip -q "$file" ;; *) tar -xf "$file" ;; esac
+          echo "$RUNNER_TEMP/$bin" >> "$GITHUB_PATH"
+      - name: fetch the Node oracle
+        shell: bash
+        env:
+          NODE_ORACLE_REPO: https://github.com/zenonlab/ctxroute
+          NODE_ORACLE_REF: ci-probe-rust-oracle
+          RUN_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$RUN_TOKEN" | base64 | tr -d '\n')"
+          git init -q "$RUNNER_TEMP/node-oracle"
+          git -C "$RUNNER_TEMP/node-oracle" -c http.extraheader="$auth" fetch -q --depth 1 "$NODE_ORACLE_REPO" "$NODE_ORACLE_REF"
+          git -C "$RUNNER_TEMP/node-oracle" checkout -q FETCH_HEAD
+          major=$(node -p 'process.versions.node.split(".")[0]')
+          echo "node $(node --version)"
+          if [ "$major" != 22 ]; then echo "REFUSED: the oracle must run on Node 22 (production's release), found $(node --version)" >&2; exit 1; fi
+          (cd "$RUNNER_TEMP/node-oracle" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+          echo "CTXROUTE_NODE_ORACLE=$RUNNER_TEMP/node-oracle" >> "$GITHUB_ENV"
+      - shell: bash
+        run: rustup toolchain install 1.99.1 --profile minimal && rustup default 1.99.1
+      - shell: bash
+        run: cargo gates
+      # --no-fail-fast: one red test binary must not hide the verdict of the others.
+      - shell: bash
+        run: cargo test --workspace --quiet --no-fail-fast
+      # The resource comparison judges CPU on the optimised build only (bench_vs_node.rs).
+      - shell: bash
+        run: cargo test --release -p ctxroute --test bench_vs_node --quiet

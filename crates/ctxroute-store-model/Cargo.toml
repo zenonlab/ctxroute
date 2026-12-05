@@ -1,0 +1,17 @@
+[package]
+name = "ctxroute-store-model"
+description = "The state store's decisions: store registry, bounded in-memory LRU, disk eviction plan."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lru = { path = "../ctxroute-lru" }
+
+[dev-dependencies]
+ctxroute-oracle = { path = "../ctxroute-oracle" }

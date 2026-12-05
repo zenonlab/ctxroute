@@ -1,0 +1,11 @@
+name: ctxroute
+version: "0.1.0"
+description: "Delivers ctxroute knowledge to a Hermes agent at the gesture that needs it, and enforces its refusals."
+author: "ctxroute"
+provides_hooks:
+  - pre_tool_call
+  - transform_tool_result
+  - pre_llm_call
+  - post_compaction
+  - post_api_request
+  - pre_verify

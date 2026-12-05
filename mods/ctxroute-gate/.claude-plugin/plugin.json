@@ -1,0 +1,5 @@
+{
+  "name": "ctxroute-gate",
+  "version": "0.1.0",
+  "description": "ctxroute gate for Claude Code in ONE whole answer: refusals and context arrive entire instead of split over hook frames"
+}

@@ -1,0 +1,10 @@
+[package]
+name = "ctxroute-jstext"
+description = "JavaScript string semantics (UTF-16 code units): length, slice, search, case, trim, compare."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false

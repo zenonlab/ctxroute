@@ -1,0 +1,172 @@
+# G8 budgets: every time, disk-write and nested-loop line of the Rust tree, declared with its reason.
+# kind<TAB>file<TAB>count<TAB>reason (loop reasons start with O(N):, O(N log N): or DEBT:)
+loop	crates/ctxroute-gates/src/budget.rs	2	O(N): the identifier scan advances the one shared cursor; the per-file loop runs over the three fixed kinds
+time	crates/ctxroute-gates/src/compile.rs	10	bounded: G4 measures wall time (each unit between two cargo messages, one incremental rebuild) and waits for cargo's next message at most until its 8 s deadline (DEADLINE_S, under the operator's 10 s per command), then stops its own build; measurements and one deadline, never a sleep
+space	crates/ctxroute-gates/src/compile.rs	4	bounded: the measurement build directory (one workspace build, replaced when its record is missing) with its record g4-units.tsv (one line per unit, pruned to the units of each complete run), and the probe rewritten with its own bytes (no growth)
+loop	crates/ctxroute-gates/src/confine.rs	5	O(N): crates then their files then their lines, each item of the tree visited once; two fixed words
+loop	crates/ctxroute-gates/src/twin.rs	6	O(N log N): each source tokenized once; each judged file indexed once per run length, the model windows looked up in that index, the length found by bisection; manifest lines read once
+loop	crates/ctxroute-gates/src/size.rs	1	O(N): crates then their files, each file visited once
+loop	crates/ctxroute-cost/tests/node_differential.rs	2	O(N): fixed grids of test values, and the docs of one generated case (at most 8)
+loop	crates/ctxroute-sha256/tests/vectors.rs	1	O(N): eleven fixed lengths times four split points, a constant test grid
+loop	crates/ctxroute-gates/src/text.rs	7	O(N): files then lines then characters, each visited once; declared IP exceptions multiply by their list size (tens)
+loop	crates/ctxroute-category/tests/node_differential.rs	4	O(N): fixed literal grids (14 x 7), and identities x payloads x declared contexts (4 x 5 x 3) times the taken declarations, each pair checked once
+loop	crates/ctxroute-jsops/tests/node_differential.rs	3	O(N): one fixed list of 70 values, and its first 25 values paired with each other (625 calls)
+loop	crates/ctxroute-lib/tests/node_differential.rs	11	O(N): fixed test grids (about 60 domain values, their pairs, 8 configs x 7 servers x 6 tools x 7 inputs, 5 modes x 4 seen x 9 x 9 counts, argv shapes), each case compared once
+time	crates/ctxroute-profile/src/export.rs	3	names of the harness hook-timeout table being exported as data; nothing here waits or measures time
+time	crates/ctxroute-profile/src/harness.rs	4	the harness hook-timeout DEFAULTS as data (seconds a harness imposes); nothing here waits or measures time
+loop	crates/ctxroute-profile/tests/node_differential.rs	3	O(N): a fixed grid of 3 prefixes x 12 heads x 8 directories x 10 tails, each command derived once
+loop	crates/ctxroute-frontmatter/src/parse.rs	1	O(N): the block body loop consumes the SAME line iterator as the outer loop, so every frontmatter line is read once
+loop	crates/ctxroute-frontmatter/tests/node_differential.rs	5	O(N): fixed grids (23 keys x 33 values, 38 values x 4 operators and 9 settings, tier and gap forms x tails), each case compared once
+loop	crates/ctxroute-gates/src/address.rs	3	O(N): each source literal is compared to a constant handful of declared addresses (5 routes today), so the work is linear in the size of the tree
+loop	crates/ctxroute-match/src/select.rs	1	O(N): each rule walks the gesture's commands once per derived observable (a fixed registry of 2), the Node order
+loop	crates/ctxroute-match/tests/node_differential.rs	5	O(N): fixed grids of declarations, stages, inputs and filters, each case compared once
+loop	crates/ctxroute-sources/src/skill.rs	2	O(N): each skill entry once, each of its rules or patterns once
+loop	crates/ctxroute-sources/tests/corpus_differential.rs	2	O(N): fixed lists of defaults, declarations and admit keys, each case compared once
+loop	crates/ctxroute-sources/tests/node_differential.rs	2	O(N): fixed grids of configs x payloads, each pair compared once
+loop	crates/ctxroute-sources/tests/spec_differential.rs	6	O(N): the Node test's exhaustive domains, each case computed and compared once
+loop	crates/ctxroute-specdomain/src/file.rs	4	O(N): the Node generators' fixed grids (3 atoms, 8 subsets, 10 keys forms), each rule or gesture built once
+loop	crates/ctxroute-specdomain/src/sources.rs	5	O(N): the Node generators' fixed grids, each entry, config or input built once
+loop	crates/ctxroute-budget/src/frames.rs	4	O(N): each segment once, each line once, cuts walked by offset; frames packed greedily, each chunk placed once
+loop	crates/ctxroute-budget/tests/node_differential.rs	6	O(N): fixed grids of segment sets x budgets x frame counts, each case compared once
+loop	crates/ctxroute-gate/tests/badge_differential.rs	4	O(N): fixed grid of label maps x injected sets x emitted lists x texts, each case compared once
+loop	crates/ctxroute-cadence-spec/src/cascade.rs	1	O(N): the words of one condition read once each (an author's handful), the tool name's units walked once by server_of
+loop	crates/ctxroute-gate/tests/cadence_differential.rs	2	O(N): each case of the ported domain computed and compared once, batches walked in order; the Node-free judge walks the sections once
+time	crates/ctxroute-gate/tests/cadence_differential.rs	1	measures how long building and confronting the domain took (a printed measurement, never a wait)
+loop	crates/ctxroute-gates/src/numeric.rs	2	O(N): each code line once, each call site of a line once
+loop	crates/ctxroute-store-model/tests/node_differential.rs	3	O(N): seeded op sequences and fixed name grids, each step or case compared once
+loop	crates/ctxroute-invocations/tests/node_differential.rs	3	O(N): fixed tables x seeds x steps and fixed grids, each step or case compared once
+loop	crates/ctxroute-daemon-model/tests/node_differential.rs	10	O(N): fixed input grids (at most 11x7x6 cells), each cell compared once
+time	crates/ctxroute-wrapup/src/settings.rs	7	O(1): the judgeTimeoutSeconds setting is validated and passed on, no timer is armed here (the judge runner owns the bound)
+loop	crates/ctxroute-wrapup/src/touched.rs	1	O(N): each written file (at most MAX_TOUCHED) is matched once against the declared judges
+time	crates/ctxroute-wrapup/tests/node_differential.rs	2	O(1): judgeTimeoutSeconds values in the settings grid, no timer
+loop	crates/ctxroute-wrapup/tests/node_differential.rs	12	O(N): fixed input grids, each cell compared once
+time	crates/ctxroute-wiring/src/plan.rs	4	O(1): the declared hook timeout and gate bound are validated and written into declarations, no timer is armed
+loop	crates/ctxroute-wiring/src/plan.rs	1	O(N): consumers x their declared frames, each declaration emitted once
+loop	crates/ctxroute-wiring/src/splice.rs	2	O(N): each entry of each block visited once; declaration groups found by linear search over a handful of events
+loop	crates/ctxroute-wiring/src/toml.rs	1	O(N): each table and array element of the document written once
+loop	crates/ctxroute-wiring/tests/node_differential.rs	5	O(N): fixed manifest and machine grids, each cell compared once
+loop	crates/ctxroute-doctor-model/tests/node_differential.rs	4	O(N): fixed wiring, payload and argument grids, each cell compared once
+loop	crates/ctxroute-lint/src/collisions.rs	1	DEBT: every rule pair, inherited from Node's src/collisions.js (INHERITED_DEBT there); on demand only, never a gate nor the hot path; ~780 rules = ~304k pair checks
+loop	crates/ctxroute-lint/src/fleet.rs	1	O(N): each doc's validation findings appended once
+loop	crates/ctxroute-lint/tests/node_differential.rs	3	O(N): fixed text, fact, state and level grids, each cell compared once
+loop	crates/ctxroute-gates/src/owners.rs	2	O(N): each source line checked against the fixed shape list once, each declared exception once
+loop	crates/ctxroute-paths/tests/node_differential.rs	8	O(N): fixed path, env, declaration, host, port and platform grids, each cell compared once
+loop	crates/ctxroute-log/tests/node_differential.rs	2	O(N): fixed level-by-severity and journal-by-event grids, each cell compared once
+loop	crates/ctxroute-paths/src/runtime/steering.rs	4	O(N): the gitdir line scan visits each line start once and backtracks within one line, as the regex engine does on a short .git file
+space	crates/ctxroute-paths/tests/runtime_differential.rs	4	bounded: a throwaway tree of a dozen small files under the system temp dir, removed when the test ends (Drop)
+time	crates/ctxroute-lock/src/lib.rs	12	the lock's three declared clocks, same as src/lock.js: the caller's deadline (fail-open, never blocks a hook), the 10 ms back-off while a LIVE holder holds (who knows: the holder, no signal reaches a contender across processes), and UNIDENTIFIED_HOLDER_MS for the two-syscall window only; death is never timed (D29)
+space	crates/ctxroute-lock/src/lib.rs	3	bounded: one lock directory holding the holder pid, removed on release; a dead holder's directory is removed by the next contender
+time	crates/ctxroute-lock/tests/lock_contract.rs	10	test timeouts and the elapsed-time checks proving a dead holder is freed WITHOUT waiting for the clock; the Node holder's 800 ms hold
+space	crates/ctxroute-lock/tests/lock_contract.rs	13	bounded: throwaway lock directories and one counter file under the system temp dir, removed when the test ends (Drop)
+space	crates/ctxroute-journal/src/lib.rs	2	the journal's parent directory and the one append; bounded by rotation (maxBytes x keptFiles, worst case 20 files, 160 MB over both journals, as disk-writers.json declares for src/log.js)
+loop	crates/ctxroute-journal/src/lib.rs	1	O(N): one pass over the defaults then the overrides of a settings object (three keys)
+space	crates/ctxroute-journal/src/rotate.rs	1	bounded: rotation REMOVES generations past keptFiles; it is the journal's eviction
+space	crates/ctxroute-journal/tests/log_io_differential.rs	2	bounded: a throwaway tree of a few small journals under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-journal/tests/log_io_differential.rs	1	O(N): one walk of a throwaway directory tree, each entry visited once
+time	crates/ctxroute-time/src/lib.rs	2	reads the system clock (Date.now); nothing waits
+loop	crates/ctxroute-time/tests/iso_differential.rs	1	O(N): edge days times three offsets, each value checked once
+time	crates/ctxroute-store/src/disk.rs	1	the temporary file's random part is seeded from the clock; nothing waits (the rename retry is immediate, never delayed)
+space	crates/ctxroute-store/src/disk.rs	3	bounded: one JSON file per scope and prefix, evicted by the sweep (state/ count ceilings 4096 durable / 2048 ephemeral, eviction.rs)
+space	crates/ctxroute-store/src/memory.rs	3	bounded: one snapshot file, rewritten whole, of a memory capped at 4096 durable + 2048 ephemeral keys and 16 MB of ephemeral bytes
+time	crates/ctxroute-store/tests/store_io_differential.rs	3	fixed file ages written into the sweep fixture; nothing waits
+space	crates/ctxroute-store/tests/store_io_differential.rs	4	bounded: a throwaway state tree under the system temp dir, removed when the test ends (Drop)
+time	crates/ctxroute-corpus/tests/corpus_io_differential.rs	6	the 3 s ceiling on the real kernel's asynchronous delivery (three tests), ending at the first fresh read; never a fixed wait
+space	crates/ctxroute-corpus/tests/corpus_io_differential.rs	17	bounded: four throwaway doc trees under the system temp dir, removed when each test ends (Drop)
+loop	crates/ctxroute-corpus/tests/corpus_io_differential.rs	1	O(N): one pass over the three kernel changes, each awaited until the first fresh read
+time	crates/ctxroute-sys/tests/watch.rs	3	the 3 s ceiling on the kernel's asynchronous delivery, ending at the first signal; never a fixed wait
+space	crates/ctxroute-sys/tests/watch.rs	8	bounded: two throwaway directories under the system temp dir, removed when each test ends (Drop)
+space	crates/ctxroute-endpoint/src/bind.rs	1	the one unlink of a socket file the kernel has just said nobody owns (never on a guess)
+loop	crates/ctxroute-endpoint/tests/endpoint_differential.rs	7	O(N): a fixed cartesian grid (about 270 address cases, 480 bind cases), each case one oracle round trip
+time	crates/ctxroute-shell/src/deadline.rs	5	undecidable: the anti-zombie deadline itself (alive-versus-stuck on a stdin whose EOF may never come); 30 s, never lowered without a measurement under load
+time	crates/ctxroute-shell/tests/process_contract.rs	6	the 4 s observation window that separates a fired deadline from a held one, polled every 20 ms on the children's own exit status
+loop	crates/ctxroute-shell/tests/process_contract.rs	2	O(N): a fixed set of child processes polled until each has ended or the window closes
+space	crates/ctxroute-adapters/tests/collect_differential.rs	4	bounded: one throwaway corpus, skills and state tree under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-adapters/tests/collect_differential.rs	2	O(N): four configs times seven payloads times four sources, a fixed grid
+space	crates/ctxroute-pretool/tests/emission_differential.rs	1	bounded: two throwaway state directories under the system temp dir, removed when the test ends (Drop)
+time	crates/ctxroute-pretool/src/run.rs	1	bounded: the injection lock's wait, ctxroute-lock's declared timeout (fail-open on expiry, never a sleep of its own)
+time	crates/ctxroute-pretool/tests/run_differential.rs	1	bounded: the lock bound handed to run (150 ms), so the lock-less case waits one short timeout
+space	crates/ctxroute-pretool/tests/run_differential.rs	4	bounded: one throwaway corpus, config and two state trees under the system temp dir, removed when the test ends (Drop)
+space	crates/ctxroute-hooks/tests/guard_differential.rs	3	bounded: one throwaway corpus and state trees under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-http/src/client.rs	1	O(N): the chunks of one answer, each read once, bounded by MAX_BODY
+time	crates/ctxroute-sys/src/windows.rs	2	WaitNamedPipeW's 30 s bound (libuv's own) and WaitForSingleObject's caller-given bound: KERNEL wake-ups (a pipe instance frees, a process exits), never a sleep
+space	crates/ctxroute-sys/src/windows.rs	1	none on disk: the read-write open is the client end of a named pipe, a kernel object
+space	crates/ctxroute/tests/turn_count_shell.rs	2	bounded: one throwaway config and two state trees under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-hooks/src/reset.rs	1	O(N): the state directory's files, scanned once per store of a fixed nine, the state directory's files, the same scan as Node; the directory is bounded by the eviction ceilings
+space	crates/ctxroute/tests/reset_shell.rs	4	bounded: two seeded state trees under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute/tests/reset_shell.rs	1	O(N): four scopes times nine stores, a fixed seed
+space	crates/ctxroute/tests/gate_shells.rs	2	bounded: one throwaway corpus, config and two state trees under the system temp dir, removed when the test ends (Drop)
+space	crates/ctxroute/tests/mod_endpoint_shell.rs	2	bounded: one throwaway directory holding the config and two state trees under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-jstext/src/uri.rs	1	O(N): the UTF-8 bytes of each code point, at most four, once over the string
+time	crates/ctxroute-hooks/src/daemon_ensure.rs	2	bounded, undecidable: PROBE_BOUND_MS (5 s, the connect bound, above the measured 2,042 ms refusal) and RUN_BOUND_MS (spawnSync timeout 5 s), both Node's, waited through the kernel
+loop	crates/ctxroute-hooks/tests/daemon_ensure_differential.rs	2	O(N): a fixed 3 x 6 x 4 script domain, built once
+loop	crates/ctxroute-doctor-model/tests/canary_differential.rs	1	O(N): a fixed 17 x 17 value domain for verdict, built once
+space	crates/ctxroute-hooks/src/canary_check.rs	3	bounded: ONE file, state/canary.json (a few hundred bytes), replaced whole at each prompt through a temporary file and a rename; the state directory is created once
+space	crates/ctxroute/tests/canary_check_shell.rs	7	bounded: one throwaway directory (config, five transcripts of at most 2 MiB plus 10 bytes, two seeded state trees) under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-jsvalue/src/syntax.rs	1	O(N): the line count walks the units before the refused position once
+loop	crates/ctxroute-jsvalue/tests/syntax_differential.rs	3	O(N): per valid document, each position times a fixed 16 insertions, built once (2,626 cases)
+space	crates/ctxroute/tests/wrap_up_shells.rs	5	bounded: one throwaway directory (config and two state trees, each seeded with two cost- records) under the system temp dir, removed when the test ends (Drop)
+time	crates/ctxroute-wrapup-io/src/judge_runner.rs	6	bounded: each judge is bounded by its judgeTimeoutSeconds (1 to 540 s; undecidable: slow versus never answering), the wait reacts to the exit and the closing of both pipes, never a sleep; on the bound the whole tree is killed and the verdict given at once
+time	crates/ctxroute-wrapup-io/src/wrap_up_stop.rs	3	bounded: the hook's own deadline (540 + 30 s: over the judges' ceiling, under the 600 s Stop bound), the judges' timeout handed to the runner, and the reports' modification times read for eviction
+space	crates/ctxroute-wrapup-io/src/wrap_up_stop.rs	2	bounded: overflow reports under state/wrap-up-reports, one file per scope (overwritten), the oldest evicted past MAX_REPORTS (64)
+time	crates/ctxroute/tests/wrap_up_stop_shell.rs	1	bounded: a 4 s bound on each hook process, so a judge tree that outlives its bound fails the test instead of hanging it
+space	crates/ctxroute/tests/wrap_up_stop_shell.rs	4	bounded: one throwaway directory per scenario (config, judge scripts, two state trees) under the system temp dir, removed when the test ends (Drop)
+time	crates/ctxroute-sys/src/watch.rs	6	the zero timeout that READS a notification's state without waiting, the blocking wait with NO timeout that returns when the kernel signals a change, and the BOUNDED wait the doctor asks for (Windows wait, Linux poll, macOS kevent timespec), which ends at the kernel signal or at the caller's bound (never a delay of its own)
+time	crates/ctxroute-sys/src/net_windows.rs	1	the default-timeout argument of CreateNamedPipeW (0 = the system default for clients' WaitNamedPipe; the server never waits on it)
+time	crates/ctxroute-http/src/server.rs	1	Node's keep-alive bound (5 s), written in the Keep-Alive header and applied by the daemon as the kernel's read timeout (undecidable: an idle kept-alive client versus one that will never ask again)
+loop	crates/ctxroute-http/src/server.rs	1	O(N): the chunks of one request body, each read once, bounded by the daemon's 4 MiB body limit
+time	crates/ctxroute-daemon/src/conn.rs	4	measurements only: the request's timings for the request and serve-stall lines (Instant), and the kernel's keep-alive read timeout recognised as a quiet close, never a wait
+time	crates/ctxroute-daemon/src/lanes.rs	2	bounded: the kernel's read timeout on a kept-alive TCP connection = Node's keepAliveTimeout (5 s; undecidable: an idle client versus one that never asks again)
+time	crates/ctxroute-daemon/src/lib.rs	4	the uptime measurement (Instant) and the on-demand idle window: one sleep of the declared http.idleSeconds, then the activity counter decides (undecidable: nothing local knows whether a request will come; Node arms the same timer)
+space	crates/ctxroute-daemon/src/lib.rs	1	bounded: the state directory itself, created once at start (Node's mkdirSync recursive), holding only the declared state files
+space	crates/ctxroute-daemon/src/engine.rs	1	bounded: daemon-invocations.json, ONE file replaced on every exit, its size bounded by the invocation tables' own caps (the frame sequencer, notices and carryover evict their oldest entries)
+time	crates/ctxroute-daemon/src/stale.rs	5	measurements only: the executable's modification time compared with the recorded one (SystemTime) and the uptime of the stale-code line (Instant), never a wait
+time	crates/ctxroute/tests/daemon_differential.rs	7	bounded: the reply read of each exchange under a 5 s ceiling, each awaited exit under its bound, the journals compared once they agree under a 5 s ceiling; the connect retry lives in tests/common
+space	crates/ctxroute/tests/daemon_differential.rs	6	bounded: one throwaway directory per test (config, corpus, two or four state trees) under the system temp dir, removed when the test ends (Drop)
+space	crates/ctxroute/tests/stale_code.rs	3	bounded: one throwaway directory (a copy of the binary, config, state) under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute-corpus-tools/src/collisions.rs	1	O(N): each cross-over printed once inside its own family, the three families fixed
+loop	crates/ctxroute-corpus-tools/src/fleet_read.rs	1	O(N): each skill entry's bare terms deduplicated through a Set beside the ordered list
+space	crates/ctxroute-corpus-tools/src/language.rs	1	bounded: --write rewrites the two shipped language references in place with their regenerated text (no growth, no new file)
+loop	crates/ctxroute-corpus-tools/src/language.rs	1	O(N): each discrepancy of one verdict printed once
+loop	crates/ctxroute-corpus-tools/src/reach.rs	3	DEBT: every scope pattern against every real tool name, inherited from Node's tools/scope-reach.js (same pair walk); on demand only, never a gate nor the hot path; ~100 patterns x ~200 tool names = ~20k substring checks
+space	crates/ctxroute/tests/corpus_tools_shell.rs	1	bounded: one throwaway fleet per test under the temp dir (a dozen small docs, a config, two home files, three transcripts), removed by its guard
+space	crates/ctxroute/tests/language_doc_shell.rs	7	bounded: one throwaway mirror under the temp dir (its folder created first, to be canonicalised on Unix; one tool file, one link, two copies of each language reference), removed by its guard
+space	crates/ctxroute-wiring-cli/src/fsmsg.rs	3	bounded: the guarded writers' only writes: one backup copy per run beside the file it saves, one temporary file renamed over its target (no growth); backups are the operator's to keep, exactly as Node's writers leave them
+space	crates/ctxroute/tests/guarded_writers_shell.rs	3	bounded: one throwaway folder per test under the temp dir (two copies of a few unit and config files, their backups), removed by its guard
+loop	crates/ctxroute/tests/guarded_writers_shell.rs	2	O(N): each backup marker scanned once per output; each shipped unit rendered once per socket count (two counts, two units)
+space	crates/ctxroute/tests/wiring_generate_shell.rs	4	bounded: one throwaway folder per test under the temp dir (config, manifest copy, fragment, document, a throwaway settings file and its backups), removed by its guard
+space	crates/ctxroute/tests/explain_shell.rs	3	bounded: one throwaway fleet per test under the temp dir (sixteen small docs, a config, empty MCP, skills and state folders where both sides' journals land), removed by its guard
+time	crates/ctxroute/tests/common/mod.rs	7	bounded: the connect retry until the kernel accepts (8 s ceiling, ends at the first accepted connection), a 5 s read ceiling on each connection, and the wait for a process sign polled every 10 ms under a 6 s ceiling
+space	crates/ctxroute/tests/common/mod.rs	2	bounded: the throwaway trees of the tests that call it, under the system temp dir, removed when each test ends (Drop)
+space	crates/ctxroute/tests/bench_vs_node.rs	2	bounded: one throwaway corpus (four small docs, a config) and two state trees under the system temp dir, removed when the test ends (Drop)
+loop	crates/ctxroute/tests/bench_vs_node.rs	1	O(N): a fixed workload, 80 actions times 4 frames, each request sent once
+loop	crates/ctxroute/tests/helpers_door.rs	1	O(N): each test file read once, its definitions checked against the door names (a dozen)
+space	crates/ctxroute/tests/deploy_shell.rs	1	bounded: one throwaway folder per test under the temp dir (five fake git repositories of three small files, two deployed copies per case), removed by its guard after its read-only git objects are made writable
+space	crates/ctxroute/tests/doctor_shell.rs	1	bounded: one throwaway folder per test under the temp dir (a config, one MCP doc, a few wiring and payload files, one fake git repository and two deployed copies), removed by its guard after its read-only git objects are made writable
+loop	crates/ctxroute-doctor/src/codex_text.rs	1	O(N): the lazy path class is scanned from each candidate start only up to the first quote, space or name (a Codex wiring is a few kilobytes); the scan resumes after each match, as Node's global regex does
+space	crates/ctxroute-doctor/src/deploy.rs	1	bounded: the deploy copies exactly the drifted tracked files of src/ into the deployed copy the operator named (never more than the repository's own src/), replacing them in place; no other write
+time	crates/ctxroute-doctor/src/lib.rs	1	reads the system clock once to name the probe's throwaway directory; nothing waits
+space	crates/ctxroute-doctor/src/probe.rs	7	bounded: the probe's throwaway fleet (two docs, a config, three store files, a session doc, an invalid doc, a skill) in one temp directory removed when the probe ends, pass or fail
+space	crates/ctxroute-doctor/src/probe_more.rs	1	bounded: two fabricated transcripts of 31 lines and one emission counter, inside the probe's throwaway directory removed when the probe ends
+time	crates/ctxroute-doctor/src/waiter.rs	5	undecidable (Node's createEventWaiter): whether a wiring file will ever reappear; woken by the kernel's directory signal, a full-jitter backoff tick (25 ms doubling, capped at 1 s) in case one event is missed, bounded by a generous 2-minute ceiling (CTXROUTE_TEST_CEILING_MS shortens it for tests only)
+time	crates/ctxroute-doctor/src/wiring.rs	1	distant: the OS scheduler is asked for the daemon's task definition (read-only), bounded at 10 s as Node bounds it; no answer is "unmeasured", never healthy
+loop	crates/ctxroute-sys/src/ifaddr.rs	1	O(N): each adapter's linked list of addresses is walked once (a machine has a handful of interfaces)
+space	crates/ctxroute/tests/service_facts_shell.rs	6	bounded: one throwaway folder per test under the temp dir (a config file rewritten per case, six small answer files), removed by its guard after the test
+loop	crates/ctxroute/tests/service_facts_shell.rs	1	O(N): the CTXROUTE_ variables of the test's own environment, cleared once per spawned process
+loop	crates/ctxroute/tests/wiring_generate_shell.rs	1	O(N): the CTXROUTE_ variables of the test's own environment, cleared once per spawned process
+time	crates/ctxroute/tests/real_replay.rs	3	distant: a 7 s wall-clock slice per run so one command stays under the shell's 10 s budget; the next run resumes at progress.txt, the kernel announces nothing about a budget
+space	crates/ctxroute/tests/real_replay.rs	2	bounded: two one-line counters (progress, delivered) in the replay dir the caller owns, outside every repository
+space	crates/ctxroute/tests/daemon_corpus_change.rs	2	bounded: one throwaway corpus of two tiny docs under the temp dir, removed with both daemons by the Twins guard
+time	crates/ctxroute/tests/real_daemon_bench.rs	5	measured, never awaited: the wall time of each request is the bench's result; the one read timeout (8 s) bounds a daemon that never answers, which no kernel event announces
+space	crates/ctxroute-corpus/tests/parallel_walk.rs	3	bounded: 300 tiny docs and 6 notes under one temp dir, removed by the test before it asserts
+loop	crates/ctxroute-match/src/automaton.rs	3	O(N): build walks each pattern unit once then each node once (breadth first); scan is linear in the text plus each pattern reported once (the suffix chain stops at a found pattern)
+loop	crates/ctxroute-match/tests/automaton.rs	1	O(N): 2,000 fixed random cases of at most 12 patterns and 3 short texts
+loop	crates/ctxroute-gates/src/listing.rs	1	O(N): each source line is scanned once for the call, a constant needle
+loop	crates/ctxroute/tests/daemon_differential.rs	1	O(N): three folders, each listed once, read only when the duplicate-start comparison fails
+time	crates/ctxroute-adapters/tests/rederive_memory.rs	4	bounded: waits for the kernel to report each doc edit, polling every 5 ms up to a 5 s deadline per round (3 rounds); a measurement test, never on the request path
+space	crates/ctxroute-adapters/tests/rederive_memory.rs	3	bounded: one copy of the corpus under the system temp dir, removed when the test ends (Drop), and one comment line appended to one doc of that copy per round
+loop	crates/ctxroute-adapters/tests/rederive_memory.rs	1	O(N): the corpus copy walks each directory once (N files)
+loop	crates/ctxroute-frontmatter/src/registry.rs	1	O(N): tiers_form_error visits each key of each tier once; a duplicate share is found by one set lookup per tier
+loop	crates/ctxroute-cost/tests/pressure_differential.rs	1	O(N): a fixed grid of configs x declarations, each compared once with Node
+space	crates/ctxroute-adapters/tests/volume_watched_differential.rs	5	bounded: seven throwaway trees under the system temp dir, each removed when its case ends (Drop)
+loop	crates/ctxroute-adapters/tests/volume_watched_differential.rs	3	O(N): eight trees x five configs, the cached side answering twice per config, the declared divergence read once per answer
+space	crates/ctxroute/tests/session_shell.rs	2	bounded: the two empty matching corpora of the throwaway tree, removed with it when the test ends (Drop)

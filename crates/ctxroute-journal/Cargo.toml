@@ -1,0 +1,21 @@
+[package]
+name = "ctxroute-journal"
+description = "The one journal writer: level, format and rotation from ctxroute-log, appended under the state directory."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+ctxroute-jsvalue = { path = "../ctxroute-jsvalue" }
+ctxroute-lock = { path = "../ctxroute-lock" }
+ctxroute-log = { path = "../ctxroute-log" }
+ctxroute-paths = { path = "../ctxroute-paths" }
+ctxroute-time = { path = "../ctxroute-time" }
+
+[dev-dependencies]
+ctxroute-sys = { path = "../ctxroute-sys" }
+ctxroute-oracle = { path = "../ctxroute-oracle" }
