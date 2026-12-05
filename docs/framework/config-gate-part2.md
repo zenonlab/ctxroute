@@ -1,0 +1,8 @@
+---
+rules: [{"pattern":"ctxroute-config.json","scope":[["ctxroute"],["frames","settings.json","ctxroute_config_path","skipif"]],"rank":359,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"config-gate.test.js","scope":[["ctxroute"],["frames","settings.json","ctxroute_config_path","skipif"]],"rank":360,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"legacy-mcp-inject.test.js","scope":[["ctxroute"],["frames","settings.json","ctxroute_config_path","skipif"]],"rank":361,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"ctxroute-config.schema.json","rank":567,"scope":["frames","settings.json","ctxroute_config_path","skipif"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 73
+rank: 359
+---
+# ctxroute-config.json / config-gate.test.js — invariants (2/8)
+⚠️ **`frames` (2026-08-07) = the BANDWIDTH of one action, default 12.** Capacity = `frames × (budgetInjection − envelope)` — measured: 12 × 7,661 = **91,932 c**. 🛑 **IT DRIVES NOTHING AT RUNTIME**: the harness starts exactly the processes declared in ITS wiring (`settings.json`), cold. This key is the SOURCE OF TRUTH that `doctor.js --settings` CONFRONTS with the real wiring — two places for one number diverge silently. ⚠️ Raising it has a price: one process per frame on EVERY tool call, even empty (~330 ms). ⚠️ **Gitignored ⇒ any test reading this file BREAKS CI** (clean clone): go through `CTXROUTE_CONFIG_PATH`, or `skipIf` — paid 2026-08-07, 3 reds on ubuntu.

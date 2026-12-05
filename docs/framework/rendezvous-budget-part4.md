@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"rendezvous-budget.json","scope":[["ctxroute"],[".ps1"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"rendezvous-address-gate.test.js","scope":[["ctxroute"],[".ps1"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"rendezvous-budget-pure.js","scope":[["ctxroute"],[".ps1"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"rendezvous-budget-pure.test.js","scope":[["ctxroute"],[".ps1"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 65
+---
+# rendezvous-budget.json — AN ADDRESS DECLARES ITSELF (2026-08-25) (4/5)
+⚠️ **PERIMETERS ARE DERIVED FROM `git ls-files` AND THEIR EXCLUSIONS ARE MEASURED, NOT FELT.** `test/` is out because a suite binds port 0 and connects to what the kernel handed back — ~40 declarations protecting nothing. The `.sh`/`.ps1` installers are out because they do not declare the address, they ASK the unit for it: reddening the derived form would punish the correct gesture.
+⚠️ **ANTI-VACUITY, FOUR FLOORS AND A WITNESS PER ATOM**: two perimeters, two occurrence counts, plus a real line of code each atom must detect. This repository has been bitten three times by a gate green because it analysed zero files, and its worst defect has never been a red gate — it is a GREEN gate that sees nothing.
+⚠️ **SEEN RED, BY IN-MEMORY SABOTAGE ONLY** (a fabricated fourth address in a file that does not exist · a misspelt route · a plist declaring 9001 against a default of 8787 · a declaration matching nothing), each with its GREEN control beside it. Never sabotage a real file: a first version of another gate here brought down 38 tests of parallel suites.

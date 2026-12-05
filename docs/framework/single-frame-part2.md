@@ -1,0 +1,9 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"emission-duplicate.test.js","scope":["http","2bc5f3df","03d7e9f2","precompact"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"capacity-alarm.test.js","scope":["http","2bc5f3df","03d7e9f2","precompact"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# BANDWIDTH OF ONE ACTION — why N frames, and why NOT a single one (2/2)
+⚠️ **RAISING N COSTS**: each frame is a process launched at EVERY tool call, **even empty** (~330 ms) — 12 ⇒ ~4 s, 50 ⇒ ~17 s. Unexplored lead to escape it: `http` handlers launch no process, but require a daemon (the framework has none today).
+🛑 **THE "DUPLICATE" NEVER EXISTED — FALSE DIAGNOSIS, REFUTED BY MEASUREMENT (07/08/2026).** We thought we saw chunk 7/8 of the skill delivered 2× (seals `2bc5f3df` then `03d7e9f2`) and inferred a race between the N processes over the queue. **FALSE**: the transcript shows a **`PreCompact` hook between the two** (06:24:24). Compaction PURGES the states ⇒ the skill (`once`) becomes deliverable again and is re-injected WHOLE. **That is the DESIGNED behavior** — without it, the agent would restart without its skill after every compaction. Reproduction attempted 07/08 (12 genuinely parallel processes, 2 actions, 105 segments queued): **0 duplicate**, the queue drained cleanly `#12/23` → `#13/23`.
+⚠️ **THE LESSON, THOUGH, IS TO KEEP**: two occurrences of the same identifier ARE NOT a duplicate until you have looked at WHAT LIES BETWEEN THE TWO. The missing fact (the compaction) was three lines away in the transcript. An unverified observation hardened into certainty by being copied into the code, the docs and the backlog — and served as the main argument for removing a capability that worked. **Before carving a defect: REPRODUCE it.**

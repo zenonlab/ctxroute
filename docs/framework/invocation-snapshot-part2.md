@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"invocation-snapshot-pure","scope":[["ctxroute"],["process.exit","'exit'","sigkill","frame-sequencer-pure","delivery-notice-pure","carryover-pure","adopt","main","createserver"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 25
+---
+# invocation-snapshot-pure.js — the arrival order survives the daemon's death (2/3)
+⚠️ **WHICH DEATHS IT COVERS**: `process.exit(90)` fires `'exit'`, so the stale-code restart — every code delivery, the frequent one — is covered. `SIGKILL` and a power loss are NOT, and that residual is BOUNDED: it degrades to exactly today's behaviour, on a death that is rare instead of routine.
+🔴 **THE THREE TABLES DO NOT HOLD THE SAME SHAPE, AND ASSUMING THEY DID MADE THIS MODULE REFUSE ITS OWN SNAPSHOT.** `frame-sequencer-pure` stores a plain NUMBER (the arrival count); `delivery-notice-pure` and `carryover-pure` store records. A value check written for "an object" rejected every real snapshot — **a fix that ships INERT**, and five cells built on a FABRICATED fixture passed on it. Only the cell that drives the REAL sequencer saw it. ⇒ **SI you add a table here, you MUST copy its value shape from the module that owns it**, and the cell that proves it MUST call that module.
+🛑 **FAIL-OPEN TO EMPTY, ALWAYS, AND NEVER HALFWAY**: unknown version, malformed entry, anything unparsed ⇒ THREE empty tables, never two good ones and a broken third — the sequencer and the carryover disagreeing about one invocation is a state nobody can reason about. Empty is exactly what today already costs.
+⚠️ **`adopt` FILLS THE LIVE MAPS IN PLACE, NEVER REPLACES THEM.** `main` builds the three tables once and hands them to EVERY `createServer` of the port lane — that sharing is what closed the 2026-09-19 duplication where one table per socket re-served chunks 1..8 four times each. Replacing a table here would hand the servers a map nobody writes to and rebuild that defect from the other end.

@@ -1,0 +1,10 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"ctxroute","exclude":["explain.js","ctxroute/docs/","ctxroute-config.json","NOSKILL"],"scope":["enforce","deny","carryover-pure.js","command","additionalcontextlimit=0","http"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"],"match":["-command","-commandPaths"]}}]
+---
+# ctxroute-skill-rest (15/29)
+## 🛑 WHAT THIS FRAMEWORK CAN AND CANNOT GUARANTEE — settled 2026-08-30, never re-litigate
+**ROUTING IS GUARANTEED (100% deterministic, proven on 400,000+ exhaustive cases). TRANSPORT IS NOT, AND CANNOT BE — BY ANYONE, EVER** (Two Generals Problem: no protocol over a lossy channel can guarantee arrival). The reachable guarantee is *the agent never works without the knowledge it is owed* (`enforce`⇒`deny` stops the NEXT action on a closed-incomplete invocation) — never *never lose a frame*. Never sell "nothing is ever lost"; say *routing is exact, transport can drop, and we detect it*. A silent drop would kill this project; a detected one will not.
+🔒 **ONE INJECTION WINDOW PER TOOL CALL.** The harness is the CLIENT, the daemon is the SERVER — no retry exists inside one action, on any harness, by any release. An action's capacity is fixed at `frames that arrived × 10,000c`; the rest reaches the NEXT action at best. **The loss is no longer permanent** (`carryover-pure.js`): an invocation harvests the not-yet-served segments of other pending invocations of its scope and carries them itself — ownership MOVES, never shared, atomic because the daemon is single-threaded.
+**The most reliable configuration is a PAIR**: one single `command` declaration + a harness with NO output cap. Codex satisfies both (`additionalContextLimit=0` removes the transport-defect class by construction, ~330ms process start). Claude Code does NOT (~10,000c cap per output ⇒ N declarations stay required, `http` lane's burst comes with them — never read "one declaration" as advice for Claude Code). Reliability is a property of the DEPLOYMENT, not of the framework.

@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"cost-pure","scope":["ctxroute"]},{"pattern":"cost-wiring","scope":["ctxroute"]},{"pattern":"costPure","scope":["ctxroute"],"keys":["file_path","command","content","new_string","old_string"]},{"pattern":"cost-crossed","scope":["ctxroute"],"keys":["file_path","command","content","new_string","old_string"]}]
+mode: "smart"
+---
+# `cost` — a doc that reacts to what the engine has delivered (2026-11-09) (2/3)
+⚠️ **Only the BEFORE moment watches** (`after === undefined`); `validate` refuses `cost` + `response`, a doc belongs to one moment. No new moment was added: the `response` precedent cost 2 POSTs per tool call.
+⚠️ **State**: store `cost-` (`stateStores()`, `lock: 'doc'`, durable, purged at PreCompact like every per-scope store), one record per context. 🛑 EVERYTHING delivered is counted (2026-12-03): an action decided without the lock takes the SAME doc lock again just to add its volume, and `session-inject` adds the session docs; a count that still cannot lock is a `cost-lost` line, never a silence. The count is armed by any `cost`/`gap`/`tiers` anywhere (`collect-core.volumeWatched`: docs, `defaults`, skill entries, global, the whole MCP corpus).
+⚠️ **A script that wants to react reads the journal**: `cost-crossed` in `ctxroute-hooks.log` (`gesture`, `session`, `tool`), once per delivered watcher decision, bounded by the doc's cadence. Launching a process from the gate was REJECTED: it would slow every action. `tier-crossed` = a doc decided under a new tier: its state keeps the `tier` it was decided under, so the line comes once per doc and per regime, at the first action that regime governs it.
+⚠️ `tool: ["*"]` alone is accepted WITH `cost` (the level is what bounds it), refused without. `docs/session/` refuses `cost`: nothing has been delivered when a context starts.
+✅ Judges: `cost-pure.test.js` · ⑦ of `cadence-differential` (independent model, cascade + watcher, anti-vacuity on awake and asleep) · `cost-wiring.test.js` (real spawns) · `explain.js` prints the reading.

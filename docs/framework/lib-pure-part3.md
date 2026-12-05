@@ -1,0 +1,8 @@
+---
+rules: [{"pattern":"lib-pure.property.test.js","scope":[["ctxroute"],["declaredharnessid","harnessargvfromurl","declaredharness","session-inject.js","hasownproperty","tostring","declaredbudget"]],"rank":358,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"lib-pure.js","scope":[["ctxroute"],["declaredharnessid","harnessargvfromurl","declaredharness","session-inject.js","hasownproperty","tostring","declaredbudget"]],"rank":363,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"lib-pure.test.js","scope":[["ctxroute"],["declaredharnessid","harnessargvfromurl","declaredharness","session-inject.js","hasownproperty","tostring","declaredbudget"]],"rank":364,"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 30
+rank: 358
+---
+# lib-pure.js — invariants (3/3)
+⚠️ `declaredHarnessId(argv, profiles)` (2026-10-23) answers the declared ID itself, for a caller reading SEVERAL tables of one harness (the daemon's `/mod` route, fed `harnessArgvFromUrl`); `declaredHarness` is built ON it, so the two never disagree on which harness was declared. ⚠️ `declaredHarness(argv, profiles)` (2026-10-07) = how a SHARED shell (`session-inject.js` serves Claude Code AND Codex) learns its harness: `--harness <id>` from its wiring, looked up with `hasOwnProperty` (never an inherited key like `toString`), absent/unknown ⇒ `undefined`. NEVER guess the harness from the payload's shape. The `i === -1` guard is necessary, same reason as `declaredBudget`.

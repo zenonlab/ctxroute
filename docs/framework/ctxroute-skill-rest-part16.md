@@ -1,0 +1,8 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"ctxroute","exclude":["explain.js","ctxroute/docs/","ctxroute-config.json","NOSKILL"],"scope":["transport-reliability-reference.md","pid=0","socket-cut","command","adapter-windows.md"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"],"match":["-command","-commandPaths"]}}]
+---
+# ctxroute-skill-rest (16/29)
+Full incident history (loopback saga, the residual ECONNREFUSED, the connection burst, every measurement and dead end): `transport-reliability-reference.md`.
+🔒 **`read ECONNRESET` ON THE HTTP LANE IS CLOSED — THE PROJECT IS NOT RESPONSIBLE (operator decision, 2026-09-24).** Measured on two kernel traces: the Windows TCP stack itself (`pid=0`) aborts the harness's connection (event 1046 *retransmission timeout*, then RST), both ends receive the RST within 2 ms, and the daemon was idle, waiting for a body that never came (`socket-cut`). A server cannot retry a request it never received; only the client can, and Claude Code's HTTP hooks do not (its other connections do) — upstream: anthropics/claude-code#96657. The environment (machine load, network state) is not this project's job: no application controls its environment. 🛑 **FINAL, NOTHING REOPENS IT: the KM-TEST adapter is the only viable choice (127.0.0.1 measured worse — refusals without SYN retry; a named pipe is impossible for HTTP hooks; the `command` lane was rejected by the operator), so no measurement could lead to an action on our side.** Never reopen on a red line, a hunch, a bench or "try 127.0.0.1". Detail: `adapter-windows.md`.

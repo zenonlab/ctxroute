@@ -1,0 +1,11 @@
+---
+rules: [{"pattern":"session-inject.js","scope":[["ctxroute"],["session","emission-core.js","session.js","admits","source_id"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"session-inject.test.js","scope":[["ctxroute"],["session","emission-core.js","session.js","admits","source_id"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"sources-session.test.js","scope":[["ctxroute"],["session","emission-core.js","session.js","admits","source_id"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 30
+---
+# session-inject.js / sources/session.js — SESSION gate (LIVE 2026-07-17, sub-agen… (2/2)
+⚠️ **TRANSPORT ADDED on 2026-08-05 (⑯/⑮) — it had NONE**: it emitted a single block, without seal or chunking, and that only "worked" because `docs/session/` weighed ~1.2 KB (static sizing). It now goes through `emission-core.js`. The only state it touches is the QUEUE (transport, not cadence) ⇒ **lock MANDATORY** around it; lock unavailable = degradation to fresh content only, never a silence.
+⚠️ **A SINGLE FRAME here (`nbFrames: 1`), deliberately**: whether a SessionStart hook declared N times is spawned N times is NOT measured (dedup by command+args is proven only on PreToolUse). We do not reverse-engineer — at one frame, chunking still delivers EVERYTHING, just more slowly. Going to N = a setting AFTER measurement.
+⚠️ `sources/session.js` = PURE (Stryker-mutated), ALPHA order by id via localeCompare (a `<` ternary = guaranteed equivalent mutant, removed by construction). Frontmatter parsed via frontmatter.parse (single source), its declaration handed to `admits`, then stripped. One loop, no nested traversal (complexity budget: 0). Its corpus name `SOURCE_ID` is owned here and read by the cascade and the config gate.
+⚠️ Full FAIL-OPEN (missing folder included); liveness covered by the doctor (probe 3 + session-inject wiring check) — do not remove those checks.
+⚠️ `enabled: false` in ctxroute-config.json ALSO cuts this gate (single global switch).

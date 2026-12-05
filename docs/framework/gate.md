@@ -1,0 +1,13 @@
+---
+rules: [{"pattern":"gate.js","scope":["ctxroute"]},{"pattern":"gate.test.js","scope":["ctxroute"]},{"pattern":"gate.property.test.js","scope":["ctxroute"]},{"pattern":"doc-inject.js","scope":["ctxroute"]},{"pattern":"pretool-core.js","scope":["ctxroute"]},{"pattern":"codex-doc-inject.js","scope":["ctxroute"]},{"pattern":"codex-doc-inject.test.js","scope":["ctxroute"]},{"pattern":"source-adapters.js","scope":["ctxroute"]},{"pattern":"badge-label.test.js","scope":["ctxroute"]},{"pattern":"doc-inject.test.js","scope":["ctxroute"]},{"pattern":"corpus.js","scope":["ctxroute"]},{"pattern":"session-store.js","scope":["ctxroute"]},{"pattern":"session-store.test.js","scope":["ctxroute"]},{"pattern":"pretool-differential.test.js","scope":["ctxroute"]},{"pattern":"turn-count.js","scope":["ctxroute"]},{"pattern":"turn-count.test.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 211
+---
+# gate.js / doc-inject.js / corpus.js / session-store.js — SINGLE GATE (LIVE 2026-07-17) (1/19)
+⚠️ `doc-inject.js` = SINGLE PreToolUse hook (matcher `*`): injects ALL docs — file (frontmatters, sources/file.js) AND MCP (docs/mcp/, sources/mcp.js). `legacy-mcp-inject.js` REMOVED from the wiring — rewiring it = double injection, the doctor screams.
+⚠️ **COLLECTION = `collect-core.js` (SINGLE SOURCE, 2026-07-31)**: the gate AND `explain.js` collect through the SAME code. Rebuilding an accumulator elsewhere = the introspection tool would describe an engine that does not exist — the very bug it prevents.
+⚠️ EXTENSION = `source-adapters.js` (registry, contract documented at the top): new source = 1 PURE module in sources/ + 1 adapter in the registry — NEVER edit doc-inject.js/gate.js for that. docId unique across sources (dedicated prefix).
+⚠️ `gate.js` = PURE (Stryker-mutated 100%): decision PER DOC (dumb/once/smart, foreign counters, threshold PER DOC via decl). File corpus 100% dumb ⇒ NO state write at all.
+⚠️ PARITY sealed by `pretool-differential.test.js` (file, byte) AND `mcp-differential.test.js` (MCP, old vs new). Any output-format change = rerun BOTH.
+⚠️ **4-STAGE CASCADE, SINGLE POINT = gate.js** (2026-08-04): entry > `defaults.{source}` > global (mode/defaultThreshold/defaultDriftUnit) > FRAMEWORK default. TOTAL fallback at every stage. The `defaults.{source}` stage exists ONLY because `decide()` receives `owners` (= `acc.owner`, set by the adapter): removing it would make the stage MUTE while still leaving it schema-valid. Accepted keys = the `id`s of ADAPTERS, DERIVED (config-gate) — `session` is not one (no cadence, cf. skill §2bis).
+More of this doc arrives when a gesture names its subject: `gate-part2.md` to `gate-part19.md`.

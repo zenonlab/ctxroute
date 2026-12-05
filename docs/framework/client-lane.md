@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"client-core.js","scope":["ctxroute"]},{"pattern":"client-core.test.js","scope":["ctxroute"]},{"pattern":"state-client.js","scope":["ctxroute"]},{"pattern":"turn-core.js","scope":["ctxroute"]},{"pattern":"daemon-purge.test.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 94
+---
+# client-core.js — ONE AUTHORITY, OR NONE (2026-08-21, inert) (1/8)
+🔑 **A FRAME ASKS THE PROCESS THAT KNOWS.** Sixteen short-lived processes had no common ground but the disk, so a FILE was made to carry a conversation between peers — lock, atomic publish, lock-less fallback, bounded retries, three flaky. Here the frame asks over a kernel object and the kernel serialises, as it always has. Same protocol as the HTTP lane, so a harness without an `http` handler (Codex) becomes a client too, and loses the files with it.
+🛑 **THE FALLBACK WRITES TO THE DISK, AND THAT IS THE WHOLE DESIGN (REWRITTEN 2026-08-22).** It used to write NOTHING, and the reasoning was sound WHILE the daemon held its own memory in RAM: writing would have made TWO memories. The daemon now writes the durable class THROUGH to those same files, so the disk is the ONE truth and the fallback reads and writes it directly — same memory, no divergence possible. **The invariant is ONE TRUTH, never ONE ADDRESS**, and reading it as "one address" is what made the daemon a SINGLE POINT OF FAILURE: 15 minutes dead, every `once` withheld from the whole fleet, in silence, on a process that exits BY DESIGN at every edit of this repository.
+🛑 **AND THE TWO LANES NOW AGREE, WHICH IS THE POINT.** This paragraph used to say the opposite — that an EMPTY state was a FACT here while the spawn lane MUST read the file (production bug 2026-08-07: deciding on `{}` re-emitted a delivered `once`). Two inverted rules on two lanes is exactly the shape a silent defect hides in. Both lanes read the same files now: whoever cannot reach the daemon reads the truth itself, slower.
+More of this doc arrives when a gesture names its subject: `client-lane-part2.md` to `client-lane-part8.md`.

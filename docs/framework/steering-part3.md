@@ -1,0 +1,7 @@
+---
+rules: [{"pattern":"FILE-MAP.md","scope":[["ctxroute"],["backlog-coherence-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"REFACTOR-PLAN.md","scope":[["ctxroute"],["backlog-coherence-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"REFACTOR-ARCHIVE.md","scope":[["ctxroute"],["backlog-coherence-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"steering-single-copy.test.js","scope":[["ctxroute"],["backlog-coherence-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 91
+---
+# FILE-MAP.md / REFACTOR-PLAN.md — the repo's 2 STEERING documents (3/8)
+⚠️ **A LYING HEADER IS NOW RED (gate, 2026-08-06)** : `backlog-coherence-gate.test.js` refuses a section announced OPEN whose sub-sections are ALL closed. Born of **3 occurrences in 2 days** ("3 OPEN out of 4" while ① was closed · "TRUNCATED INJECTION" red 2 weeks after its resolution · "TWO DEFECTS" of which ① was ✅). The prose instruction above failed three times ⇒ it becomes mechanical. 🛑 It proves INTERNAL COHERENCE, NEVER that a work item still exists in the code — undecidable.

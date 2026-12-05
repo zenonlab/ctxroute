@@ -1,0 +1,8 @@
+---
+rules: [{"pattern":"stale-code.js","scope":["ctxroute"]},{"pattern":"stale-code-pure.js","scope":["ctxroute"]},{"pattern":"http-daemon.js","scope":["ctxroute"]},{"pattern":"stale-code-pure.test.js","scope":["ctxroute"]},{"pattern":"stale-code-guard.test.js","scope":["ctxroute"]}]
+mode: smart
+---
+# stale-code — the daemon never serves code that differs from the disk (2026-08-24) (1/5)
+🔴 **THE DEFECT, MEASURED, AND IT WAS AN INFERENCE.** `watchOwnCode` exited 90 on ANY `fs.watch` notification, concluding *"my code changed"*. An independent witness caught the event at the exact millisecond of a death on the FROZEN copy (18:47:19.717Z): `mtime` 13:46:20 **unchanged**, `ctime` 13:53:22 **unchanged**, **only `atime` moved**. Nothing had written to that copy since it was built and the daemon had killed itself **258 times**. Merely READING a file cost the whole fleet its injection window.
+📐 **WHY — VENDOR DOCUMENTATION, DO NOT RE-RESEARCH IT.** libuv `src/win/fs-event.c` (v1.x) subscribes ReadDirectoryChangesW to eight filters INCLUDING `FILE_NOTIFY_CHANGE_LAST_ACCESS`, `..._ATTRIBUTES`, `..._SECURITY`, `..._CREATION`; all arrive as `FILE_ACTION_MODIFIED` ⇒ `UV_CHANGE` ⇒ Node's bare `'change'`. Microsoft `fsutil behavior` (page updated 2026-02-16): *"One hour is the maximum amount of time that NTFS can defer updating Last Access Time on disk"* — which is why a plain read killed the daemon up to an hour later, and why the deaths landed exactly one hour apart to the second. 🛑 **NOT a Windows quirk**: inotify `IN_ATTRIB` fires on timestamps and permissions, FSEvents raises `kFSEventStreamEventFlagItemInodeMetaMod`.
+More of this doc arrives when a gesture names its subject: `stale-code-part2.md` to `stale-code-part5.md`.

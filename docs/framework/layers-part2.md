@@ -1,0 +1,11 @@
+---
+rules: [{"pattern":"layers.json","scope":[["ctxroute"],["ast-grep",".gitignore","state","shell","etat-devine","gate.decide","regle","pattern","stryker.conf.json","mutate"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"layers-gate.test.js","scope":[["ctxroute"],["ast-grep",".gitignore","state","shell","etat-devine","gate.decide","regle","pattern","stryker.conf.json","mutate"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 32
+---
+# layers.json — THE CAPABILITIES × LAYERS TABLE (2026-08-06) (2/3)
+⚠️ **THREE BLIND SPOTS MEASURED ON THE SAME DAY** — each time the rule "existed" and protected NOTHING: ① `shell: true` made a scan EMPTY under `/bin/sh` (red CI); ② the pattern `{ shell: true }` missed `{ encoding, shell: true, maxBuffer }`, the very form that caused ①; ③ **`ast-grep` RESPECTS `.gitignore`**, so witnesses written into `state/` were invisible. 🛑 If someone one day gitignores a SOURCE folder, this gate would go blind WITHOUT SAYING ANYTHING — only the "existence" part would catch it, never remove it.
+⚠️ **`shell` FORBIDDEN IN ALL LAYERS, shells included**: it makes the command be interpreted by `cmd` (Windows) or `/bin/sh` (Linux/macOS) — the same code behaves differently depending on the machine. Call the binary DIRECTLY, never through a shell nor through `npx`.
+⚠️ **`etat-devine` (2026-08-07)**: an empty literal passed as STATE to `gate.decide` is not "side-effect free", it is the ASSERTION "nothing was ever injected" — a PRODUCTION bug (orphan chunk re-emitted on every lock contention). 🛑 **Narrow scope on MEASUREMENT**: `x || {}` = 29 occurrences outside tests, ALL legitimate (missing parameter); identical syntax, inverse semantics. The distinction ("was the data READABLE?") is about FLOW, not syntax ⇒ **this table does NOT close the whole class**, only the call whose state is the framework's truth. Do NOT widen it to `|| {}`.
+⚠️ **An object PROPERTY requires a `regle` (`kind: pair`), never a `pattern`** — otherwise the rule is inert.
+⚠️ **PURE CORE = DERIVED from `stryker.conf.json` → `mutate`**, never copied (it already declares "ALL PURE modules"). Adding a pure module to Stryker protects it here automatically.

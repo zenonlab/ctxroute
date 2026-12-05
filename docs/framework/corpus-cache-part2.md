@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"corpus-cache.js","scope":[["ctxroute"],["skilladapter","corpus.readdoc","drop","readcorpus"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"corpus-cache.test.js","scope":[["ctxroute"],["skilladapter","corpus.readdoc","drop","readcorpus"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 39
+---
+# corpus-cache.js — the daemon stops re-reading what nothing changed (2/3)
+⚠️ **CEILING 8 ROOTS, and it cannot grow with uptime, traffic or sessions** — the keys are `(directory, prefix)` pairs, never sessions. One entry is one snapshot of one root: ~4 MB for the biggest, a few MB in total. Past the ceiling we READ THROUGH rather than evict a neighbour: an LRU would let a fourth root thrash the three that matter on every request, which reads as "the cache does nothing" with nothing to see.
+🛑 **EVERY HAND-OUT IS A FRESH ARRAY OF FRESH OBJECTS.** Without that, one consumer mutating an entry poisons every later request — a corruption visible only on the SECOND call, i.e. never in a test that makes one. A hand-out that is a STRING needs no copy — a string cannot be mutated — and copying megabytes would undo the point.
+✅ **THE SKILL BODIES ARE RESIDENT TOO (2026-08-21) — one mechanism, TWO KINDS of entry, never a second cache.** `skillAdapter` reads through `corpus.readDoc`, which holds single FILES keyed by path in this same map, with the same `drop`, the same directory watch, the same fail-open and the same read-through. 🛑 Routing skills through `readCorpus` was REFUSED: it walks a ROOT, and the skills root is the harness's ~45 skills — every spawned hook would read ~5 MB to get the ONE body it matched, on the path production still runs.

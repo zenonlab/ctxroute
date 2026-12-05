@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"emission-core.js","scope":[["ctxroute"],["emettre","decouper","emissions","remainder-","segments","canary-check.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"emission-core.test.js","scope":[["ctxroute"],["emettre","decouper","emissions","remainder-","segments","canary-check.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"emission-core-gate.test.js","scope":[["ctxroute"],["emettre","decouper","emissions","remainder-","segments","canary-check.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 30
+---
+# emission-core.js — THE LAYER EVERY EMITTER GOES THROUGH (2026-08-05) (2/2)
+⚠️ **`emettre` IS CALLED UNDER LOCK** (it reads then rewrites the queue). Lock unavailable ⇒ degrade to `decouper` (fresh only, queue INTACT) — never go silent, never write without the lock. `decouper` alone is reserved for REPLAYS of an already decided split (memoized plan) and for that degraded path.
+⚠️ **WE DO NOT MERGE THE EMITTERS**: SessionStart and PreToolUse have DIFFERENT events and output contracts. We share the EMISSION LAYER, never the orchestration.
+⚠️ **EMISSION COUNTER (2026-08-07) = the canary's DENOMINATOR.** `emettre` increments `emissions` in the `remainder-` store **only if `segments` is non-empty** (counting empty passes would accuse a non-existent outage), and it travels in the write that ALREADY existed ⇒ zero I/O, zero extra lock. 🛑 It exists because the Codex doc says the transcript format *"isn't a stable interface"*: the canary therefore CANNOT count tool calls at the harness. Absent key = 0 (backward compatible). **Changing the prefix, the key or the scope would make the canary mute and green FOREVER** — sealed by the "BOUNDARY CONTRACT" test of `canary-check.test.js`.
+⚠️ **EXEMPTION = RELIC ONLY**, declared with its WHY in the gate, and the INVERSE part kills it as soon as it is stale. NEVER list a LIVE emitter there.

@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"model-twin-budget.json","scope":["ctxroute"]},{"pattern":"model-twin-gate.test.js","scope":["ctxroute"]},{"pattern":"model-twin-pure.js","scope":["ctxroute"]},{"pattern":"model-twin-pure.test.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 55
+---
+# model-twin — A MODEL MAY NOT SHARE CODE WITH WHAT IT JUDGES (1/5)
+🔴 **THE CLASS: an independent model exists ONLY to CONTRADICT the engine, and a model that copies the engine's SHAPE cannot.** On 2026-08-23 `cadence-spec.js` and `gate.js` both wrote `{ seen: true, sinceLastCall: entry.sinceLastCall + 1 }`: the engine dropped `denied`, the model dropped the same flag, and **the 11,346 exhaustive cases were GREEN on that production bug from the day they were written.** The heaviest judge in the repository certified a defect, in silence, for weeks. 🔴 **AND THE OBVIOUS « MISSED SIGNAL » IS A FALSE MEMORY — REFUTED BY MEASUREMENT THE SAME DAY.** It is tempting to say the trace existed: `jscpd` HAD reported those two loops as an 11-line clone, and the model's own comment said so. **But that clone was UNCORRELATED with the defect** — it is reported identically on the REPAIRED repository, because it comes from the surrounding shape, not from the faulty statement. Nobody missed a warning; **no warning existed.** ⚠️ Say it this way and never the other: « we had the clue and ignored it » comforts, and it would send the next reader to tune a tool that CANNOT see this class.
+⚠️ **THE RULE THIS MAKES TRUE IS THE ONE ALREADY WRITTEN IN `cadence-spec.md` AND `language-spec.md`** — *written from the intention, NEVER copied from the engine; a twin only proves a copy agrees with itself.* That prose existed on 2026-08-23 and stopped nothing. This gate is what turns it into a refusal.
+More of this doc arrives when a gesture names its subject: `model-twin-gate-part2.md` to `model-twin-gate-part5.md`.

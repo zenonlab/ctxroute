@@ -1,0 +1,7 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"ctxroute-gate","scope":["ctxroute-gate","http-mod-lane.test.js","handle","mod-endpoint.test.js","claude_code_plugin_dirs","--plugin-dir"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"mod-endpoint.js","scope":["ctxroute-gate","http-mod-lane.test.js","handle","mod-endpoint.test.js","claude_code_plugin_dirs","--plugin-dir"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"http-mod-lane.test.js","scope":["ctxroute-gate","http-mod-lane.test.js","handle","mod-endpoint.test.js","claude_code_plugin_dirs","--plugin-dir"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"mod-endpoint.test.js","scope":["ctxroute-gate","http-mod-lane.test.js","handle","mod-endpoint.test.js","claude_code_plugin_dirs","--plugin-dir"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# mods/ctxroute-gate — the gate in ONE whole answer on Claude Code (2026-10-23) (3/3)
+⚠️ Cells: `claude plugin test mods/ctxroute-gate` (zero model, zero token) · `claude plugin validate mods/ctxroute-gate` · `test/http-mod-lane.test.js` (real `handle()`, seen red on capacity AND take-over) · `test/mod-endpoint.test.js` (real spawn). Installing = `CLAUDE_CODE_PLUGIN_DIRS` or `--plugin-dir`, a declared gesture.

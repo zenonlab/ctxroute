@@ -1,0 +1,8 @@
+---
+rules: [{"pattern":"http-server.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 44
+---
+# http-server.js — the SAME gate, served over a socket (LIVE since 2026-08-22) (1/8)
+🔴🔴 **READ THIS BEFORE ANY THEORY ABOUT THE DAEMON BEING SLOW. THE LAG IS THE CLIENT, AND IT IS MEASURED: on 200 consecutive stalls, 100 % of the elapsed time is the daemon WAITING FOR THE CLIENT to finish sending its body, and 0 % is work — `handleMs` stays at 1-3 ms while the loop runs 500 ms behind.** A client that stalls for half a second is ORDINARY: we are the SERVER, the harness owns the client, and nothing on this side makes somebody else's socket write faster. 🛑 **DO NOT RE-DERIVE THIS, AND DO NOT RE-MEASURE IT** — it has been established three times and re-derived wrongly three times, each time by an agent that had this file in its context. ⇒ **THREE CONSEQUENCES, AND THEY KILL THREE TEMPTING REMEDIES:** ① **more CORES change nothing** — Node's own documentation says workers *"do not help much with I/O-intensive work"*, and waiting is not computing, so a worker pool moves 2 ms and leaves the 500 ms where they are ② **more SOCKETS buy CAPACITY whose benefit is NOT ESTABLISHED** — say it that way and never "they change nothing": the queue link has been buried and withdrawn once already (`peakConn` read 32 on one calm minute, then **254 against a 232 ceiling** twelve seconds before a live burst on 2026-09-18), and the current journal maxes at 122. 🛑 **AND THE COUNTER CANNOT SETTLE IT EITHER WAY**: it increments on the `connection` event, i.e. on ACCEPT, so a queue that is full while the loop is starved accepts nothing and is counted as nothing.
+More of this doc arrives when a gesture names its subject: `http-lane-part2.md` to `http-lane-part8.md`.

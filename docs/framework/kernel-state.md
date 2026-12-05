@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"memory-store.js","scope":["ctxroute"]},{"pattern":"memory-store-pure.js","scope":["ctxroute"]},{"pattern":"kernel-endpoint.test.js","scope":["ctxroute"]},{"pattern":"memory-store.test.js","scope":["ctxroute"]},{"pattern":"kernel-endpoint.js","scope":["ctxroute"]},{"pattern":"state-client.js","scope":["ctxroute"]},{"pattern":"kernel-bind.js","scope":["ctxroute"]},{"pattern":"kernel-bind.test.js","scope":["ctxroute"]},{"pattern":"state-daemon.test.js","scope":["ctxroute"]},{"pattern":"daemon-is-a-cache.test.js","scope":["ctxroute"]},{"pattern":"rendezvous-restart.test.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 152
+---
+# memory-store · kernel-endpoint · state-client — THE KERNEL SERIALISES, THE DISK ONLY SAVES (2026-08-20) (1/21)
+🔑 **THE RULE, AND EVERY LINE BELOW IS A CONSEQUENCE OF IT: the OS for what is ALIVE, the disk ONLY to survive the death of the process.** Sixteen frame processes had no common ground but the disk, so a FILE was made to carry a CONVERSATION between them — a lock to take turns, tmp+rename to publish, a lock-less fallback when the lock was taken, bounded retries when Windows refused. Every layer simulated by hand the one thing an operating system already does: **SERIALISE**. Three flaky bugs came out of that simulation in a single day.
+📐 **MEASURED, Node 22.15.1: of the 68 builtin modules, ZERO expose an inter-process synchronisation primitive** — no named mutex, no shared memory, no semaphore. In C or Go you take a named mutex; here the ONE kernel primitive reachable from JavaScript is the **SOCKET**. That is not a preference, it is the whole reason this design is what it is.
+✅ **PROVEN ON THE REAL ENGINE** (`state-daemon.test.js`): **16 real processes, one `once` document, delivered EXACTLY ONCE, with no lock — and ZERO file written**. The critical section has no mutual exclusion of ours because the kernel delivers one connection at a time onto a single-threaded loop. It is given, above us, for free.
+More of this doc arrives when a gesture names its subject: `kernel-state-part2.md` to `kernel-state-part21.md`.

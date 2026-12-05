@@ -1,0 +1,9 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"ctxroute","exclude":["explain.js","ctxroute/docs/","ctxroute-config.json","NOSKILL"],"scope":["driftunit","defaults.{source}","skill","gate.js","declfor-gate","frontmatter.test.js","category","response","enforce","cost"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"],"match":["-command","-commandPaths"]}}]
+---
+# ctxroute-skill-rest (5/29)
+7. **The 4 AUTHORITIES, everywhere, no exception** (`mode`/`threshold`/`driftUnit`, and every future cascaded setting): ① framework default hardcoded (exists with no JSON) > ② global config (JSON) > ③ `defaults.{source}` (one category — `file`/`mcp`/`skill`/`tool`) > ④ entry (frontmatter/registry) = last word. TOTAL fallback at every stage, SINGLE resolution point = `gate.js` — **a source POSES the entry, it never resolves** (invariant: empty entry ⇒ EMPTY decl, sealed by `declfor-gate`'s five checks, both directions: filtering a declared key and filling an absent one are both silent-stage-killers). Only deliberate asymmetry: `skill` skips stage ② (framework default `once`, docs `smart`).
+7bis. **Symmetry by DEFAULT, exception DECLARED**: every behaviour key lives in the 4 corpora (file doc · MCP doc · skill entry · `defaults.{source}`) — a gap must be justified in writing or `frontmatter.test.js` reddens (inverse check included: a stale justification reddens too).
+8. **Growth = enriching the VOCABULARY, never arbitrary computation.** ⚠️ **ONE CONCEPT = ONE WORD, EVERYWHERE (anti-synonym law)**: before adding a key, check whether an existing primitive already covers the semantics. The full vocabulary today (`mcp` is known only to be refused: an MCP doc goes by its path): `match`/`rules`/`tool`/`category`/`response`/`scope`/`exclude`/`mode`/`threshold`/`driftUnit`/`note`/`enforce`/`cost`/`gap`/`tiers`, no exception.

@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"scale-bench.test.js","scope":[["ctxroute"],["hs.createserver","createrequire","http-frame-resequencing.test.js","handle","etimedout","connect","pretool_request_retries","node.exe","econnrefused","econnreset"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 186
+---
+# scale-bench.test.js: the SLOPE at the real sizing, never a millisecond (14/20)
+🛑 **RUN IN-PROCESS, NOT VIA A SPAWNED DRIVER** (unlike ①-⑥): nothing here is timed, only DELIVERED, so a separate process buys no isolation benefit. Uses `hs.createServer({})` directly and `createRequire` to bridge CJS `src/` modules into this ESM test file — same pattern as `test/http-frame-resequencing.test.js`, whose OWN header states it drives `handle()` directly and explicitly leaves the REAL-SOCKET proof to this file.
+🔴 **`agent: false` IS MANDATORY ON EVERY REQUEST, MEASURED**: Node's default global agent pooled ONE socket across 24 sequential calls to the same host:port even at its own `keepAlive: false` default — without it, F silently measured an in-memory-shaped call it believed was 24 real connections.
+🔴 **A BOUNDED, IMMEDIATE RETRY ON THE CLIENT IS REQUIRED, MEASURED THE SAME DAY**: with `agent: false` this bench hit REAL `ETIMEDOUT` on `connect()` — the very Windows-loopback pathology under test — and an unhandled one CRASHED THE WHOLE WORKER. `PRETOOL_REQUEST_RETRIES` (25, measured on a host already running ~62 `node.exe` processes; 5 was not enough for G's 32-wide burst) retries ONLY `ETIMEDOUT`/`ECONNREFUSED`/`ECONNRESET`, immediately, no sleep — a KERNEL FACT ("this attempt did not reach the daemon"), never a guessed delay. 🛑 This retries the HARNESS's own OS-level connection noise, never anything the daemon does — the (32-K) connections a cell deliberately never opens remain the ONLY simulated loss the assertions are about.

@@ -1,0 +1,8 @@
+---
+mode: "smart"
+threshold: 35
+rules: [{"pattern":"cadence-spec.js","scope":["enforce","gate.js","denied","model-twin-gate.test.js","decide"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"cadence-differential.test.js","scope":["enforce","gate.js","denied","model-twin-gate.test.js","decide"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# cadence-spec.js + cadence-differential.test.js — THE OTHER HALF, NOW JUDGED (19/… (3/3)
+🔴 **WHY IT EXISTS**: until today, **only PROSE** required it (the skill: "shipping an operator includes its judges"). The rule existed — and `keys` shipped outside the judges anyway, with a schema, a validator, 959 green tests and 100 % mutation. **Prose does not hold; a machine does.** Seen red by real sabotage on both halves (it names `keys`, it names `enforce`).
+🔴 **AND THAT RULE EXISTED ON 2026-08-23 AND STOPPED NOTHING — IT IS A MACHINE NOW.** This file had copied the SHAPE of `gate.js`: both wrote `{ seen: true, sinceLastCall: entry.sinceLastCall + 1 }`, the engine dropped `denied` and the model dropped the same flag, so the 11,346 cases stayed GREEN on a production bug for weeks. `test/model-twin-gate.test.js` now REFUSES any run of 12+ identical tokens shared with a module this file judges, on pairs it DERIVES. ✅ **ZERO shared run since 2026-09-23** — `decide` rewritten with the model's own names and a partition, the category model rewritten from the intention; a foreign gesture dropping `denied` is seen RED. A new twin is held at zero: rewrite it, never declare it.

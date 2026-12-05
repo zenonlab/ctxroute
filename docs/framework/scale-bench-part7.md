@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"scale-bench.test.js","scope":[["ctxroute"],["math.sqrt","lock.js","mkdirsync","stale_ms"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 186
+---
+# scale-bench.test.js: the SLOPE at the real sizing, never a millisecond (7/20)
+📐 **BAR D = √(K_D) = √4 = 2.00, `Math.sqrt` OF THE LEVELS** — geometric mean of model ① (a mutual exclusion whose acquisition work ignores how many others want it ⇒ ratio 1) and model ② (a section proportional to the disputants — every home-made FIFO lock ⇒ ratio K_D). MEASURED 2026-08-23: **healthy 1.44-1.66 · sabotaged 3.06-3.19.** Top level = 32 because 32 is the live wiring's frame count, never a round number.
+🛑 **AXIS D GATES ON WALL TIME PER COMPLETED SECTION, AND CPU IS PRINTED BESIDE IT, ASSERTED ON BY NOTHING.** CPU looks like the purer quantity and is a TRAP: `lock.js` waits by POLLING, so the machine does ~W wake-ups per handover BY CONSTRUCTION and a perfectly correct lock is already linear in W in CPU — the healthy side read 1.28 then 2.05 against the same bar depending only on how long the phase ran. **A metric a healthy implementation cannot pass is a coin toss, not a criterion.** The CPU column PRICES that polling (~3 wasted syscalls per section at 32 disputants); it cannot judge it.
+🛑 **AXIS D'S DISPUTANTS ARE REAL OS THREADS, and the substitution is axis B's, one floor down**: `mkdirSync` is atomic for the KERNEL and a synchronous fs call runs on its calling thread, so the lock cannot tell a thread from a process; 32 node processes would measure the SCHEDULER. NOT exercised by it: distinct address spaces, and a holder that DIES mid-section (`STALE_MS`, measured nowhere). Sections are shared out so every level runs the SAME count (1024), the barrier is a worker MESSAGE, and every disputant calibrates its own uncontended cost on its OWN private address.

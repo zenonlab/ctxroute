@@ -1,0 +1,13 @@
+---
+rules: [{"pattern":"lint-corpus","exclude":["node_modules"],"scope":["--quiet","lint-corpus.test.js","ctxroute_fleet_hooks_dir","ctxroute_home","paths.fleethooksdir","ctxroute_hooks_dir","hardcoded-source-tag","canary.md","mcp-without-doc"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"lint.js","scope":[["ctxroute"],["--quiet","lint-corpus.test.js","ctxroute_fleet_hooks_dir","ctxroute_home","paths.fleethooksdir","ctxroute_hooks_dir","hardcoded-source-tag","canary.md","mcp-without-doc"]],"exclude":["node_modules"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"lint.test.js","scope":[["ctxroute"],["--quiet","lint-corpus.test.js","ctxroute_fleet_hooks_dir","ctxroute_home","paths.fleethooksdir","ctxroute_hooks_dir","hardcoded-source-tag","canary.md","mcp-without-doc"]],"exclude":["node_modules"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 30
+rank: 556
+---
+# lint.js / lint-corpus.js — FLEET audit (the framework audits itself) (2/3)
+⚠️ **LIVENESS PROBE, exit 2** if 0 rule loaded — "I could not measure" ≠ "it is healthy". A hollow harness triumphantly announces 0 problem (mistake made 2× on 15/07/2026). NEVER remove it nor bring it back to exit 0/1.
+⚠️ DIAGNOSTIC, NOT A HOOK: it SCREAMS (exit≠0) on ERROR. Never fail-open like a hook (opposite roles, cf doctor.md). `--quiet` only reduces the success output.
+⚠️ NEVER delete a case from `lint-corpus.test.js`: the sabotage (fake fleet in tmpdir via `CTXROUTE_FLEET_HOOKS_DIR`/`CTXROUTE_HOME` — the fleet root now comes from `paths.fleetHooksDir()`, its own `CTXROUTE_HOOKS_DIR` retired 21/08/2026) is the ONLY proof that the lint bites. Green on a healthy fleet proves NOTHING. Sabotage verified 15/07: 18/3/2 tests red.
+⚠️ The test NEVER touches the real `~/.claude/hooks` (live fleet serving other agents) — disposable fake fleet MANDATORY.
+⚠️ **`hardcoded-source-tag` = ERROR (㉘ bis, 08/08/2026)**: a doc must NEVER carry a `[source: …]` line — the engine adds it at emission, so it is a copy-paste that ① doubles the tag and ② turns the CANARY green (an agent READING the doc drops a valid label into the transcript). 🛑 **Pattern anchored on a WHOLE LINE, never widen it**: my 1st pattern searched everywhere and accused `canary.md`, which merely EXPLAINS the marker — a doc that TALKS about the mechanism does not carry it. Measured: 4 offenders out of 393, 0 exemption.
+`mcp-without-doc` = WARN, never error (arbitrated: "not done yet" ≠ oversight). A permanently red lint is ignored, hence useless — the exact lesson of rush mode.

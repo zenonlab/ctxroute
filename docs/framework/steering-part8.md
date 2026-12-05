@@ -1,0 +1,7 @@
+---
+rules: [{"pattern":"FILE-MAP.md","scope":[["ctxroute"],["english-only-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"REFACTOR-PLAN.md","scope":[["ctxroute"],["english-only-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"REFACTOR-ARCHIVE.md","scope":[["ctxroute"],["english-only-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"steering-single-copy.test.js","scope":[["ctxroute"],["english-only-gate.test.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 91
+---
+# FILE-MAP.md / REFACTOR-PLAN.md — the repo's 2 STEERING documents (8/8)
+⚠️ **A FILE IS INVISIBLE TO THE NET UNTIL IT IS TRACKED — measured 2026-08-20, and it is a PROPERTY, not a hole.** Part ② scans TRACKED files, so a brand-new file passes the suite GREEN and only reddens on the run AFTER its commit; `english-only-gate.test.js` shipped through that gap on the very day the net was being praised. 🛑 Do NOT "fix" it by scanning the disk: that would drag in `node_modules` and every scratch file, and a noisy net gets disarmed. The net DOES catch it, one run late — and the pre-commit is deliberately not the place for a full suite.

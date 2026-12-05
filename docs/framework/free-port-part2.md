@@ -1,0 +1,7 @@
+---
+rules: [{"pattern":"free-port.js","scope":[["ctxroute"],["nextblock","{20003,4}","{20006,3}","span"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"released-port-probe","scope":[["ctxroute"],["nextblock","{20003,4}","{20006,3}","span"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+---
+# free-port — ONE allocator for every port a suite hands to a daemon (2026-09-23) (2/2)
+⚠️ **DECLARED RESIDUAL**: two test processes probing the same port of the band at the same instant. Start spread by pid and thread, cursor advances past every port handed out — never observed, and no longer the ephemeral pool.
+🔴 **ONE PROCESS DID HAND A PORT OUT TWICE — CLOSED 2026-10-01 (`nextBlock`).** The base was `cursor % (BAND_SIZE - span)`: a modulus that CHANGES WITH THE SPAN, so requests of different sizes mapped one cursor to different places and overlapped (`{20003,4}` then `{20006,3}` on the Linux runner, by pid — hence "flaky"). Now the offset is `cursor % BAND_SIZE` for every span and a block that would cross the end of the band wraps instead. 🛑 **IF you change how a base is computed, it MUST stay independent of `span`** — a cell walks EVERY starting cursor of the band, and keeps the former formula in memory to prove it can see the overlap.

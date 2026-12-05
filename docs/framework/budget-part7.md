@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"budget.js","scope":[["ctxroute"],["baseid","partmorceau","suffixemorceaux","doc#3"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"budget.test.js","scope":[["ctxroute"],["baseid","partmorceau","suffixemorceaux","doc#3"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"budget.property.test.js","scope":[["ctxroute"],["baseid","partmorceau","suffixemorceaux","doc#3"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 75
+---
+# budget.js — DELIVER EVERYTHING, never judge size (NO undeliverability left) (7/7)
+⚠️ **The seal is what makes us update-resistant.** The header announces the end marker; marker missing on read ⇒ the harness truncated, and the agent KNOWS it. The mechanism assumes NO threshold value: it holds at 10,000, 4,000 or 400,000. That is what makes a lowered limit LOUD instead of silent.
+⚠️ **PARITY**: under 50 % of budget, HISTORICAL byte-identical output (no seal, no header) — that is what keeps switchovers safe.
+⚠️ **Property generators: budget RELATIVE to sizes.** Two sabotages passed GREEN on 2026-07-31 (fast-check bias toward small values). The ⑦ COVERAGE meta-test seals this — NEVER remove it as a duplicate.
+⚠️ **A CHUNK'S ID CARRIES `#j/m`, NOT `#j` (2026-08-06)** — the TOTAL existed nowhere outside the header text, so the badge could not say "chunk 3/7" and displayed N IDENTICAL lines: read as the framework running wild while delivery was normal. **A correct but ILLEGIBLE transport gets mistaken for an outage.** `baseId` reads the FIRST `#` (the base), `partMorceau` the LAST (a re-chunked chunk carries `doc#3/7#2/4`) — never confuse the two. `suffixeMorceaux` is DESCRIPTION: computed after the split, it does NOT enter the budget and can evict NOTHING. Old format `doc#3` re-read from a queue written before that day ⇒ `null`, silent badge (never `3/NaN`).

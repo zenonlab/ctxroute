@@ -1,0 +1,10 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"wrap-up-sensor","scope":["overview.md","reference.md","session.measure","$.session.usage","tokens","window","percent","wrap-up-claude-code.test.js","sensorsilent","context.percent","autocompactwindow","rawmaxtokens","context","atpercent","stop","wrap-up-stop.js"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# mods/wrap-up-sensor — Claude Code's context sensor (option `wrapUp`) (2/2)
+📐 **STATUS OF THE INTERFACE, official docs read 2026-10-04** (`code.claude.com/docs/en/plugins/mods/overview.md` and `…/reference.md`, "as of v2.1.289"): mods are RELEASED — "require Claude Code v2.1.287 or later, and they're on by default", the early-access switch is ignored since that version — and `session.measure` ("After each turn") plus `$.session.usage().context` (`tokens`, `window`, `percent`) are in the published reference. 🛑 **No written compatibility promise was found**: the reference itself says the GitHub types "can be older than the Claude Code version you have installed". IF you upgrade Claude Code, rerun `test/wrap-up-claude-code.test.js` (real CLI, fake API, zero token): it is what says whether this sensor still reports, and `sensorSilent` tells the human if it stops in production.
+🛑 **THE FILL IS RESCALED ON THE COMPACTION WINDOW** (2026-10-26): `context.percent` is against the MODEL's window (types 2.1.310), never the `autoCompactWindow` the user set: 1M model, 500k window ⇒ 40 % reported at 80 % of the wall. The mod reads `$.session.usage({ breakdown: 'summary' })` (local estimate, no request) and divides `tokens` by `rawMaxTokens` when it is smaller. IF you hand `context` through unchanged again, `atPercent` means a share of the MODEL window, and a compaction window below `atPercent` % of it never fires.
+⚠️ **One measure per turn, AFTER that turn's Stop** (measured with a spy mod): the refusal lands one turn after the crossing.
+⚠️ The mod's hook budget is 10 s: that is why it never runs a judge — judges run in the classic `Stop` hook (`wrap-up-stop.js`).

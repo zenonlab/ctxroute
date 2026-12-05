@@ -1,0 +1,11 @@
+---
+mode: "smart"
+threshold: 35
+rules: [{"pattern":"cadence-spec.js","scope":["gate.js","mutate","language-spec.js","framework","global_key","rule_keys","known"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"cadence-differential.test.js","scope":["gate.js","mutate","language-spec.js","framework","global_key","rule_keys","known"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# cadence-spec.js + cadence-differential.test.js — THE OTHER HALF, NOW JUDGED (19/… (2/3)
+⚠️ **THE DOMAIN MUST CARRY THE INVALID VALUES** — the total fallback ("an invalid value ignores itself and we go down") is a load-bearing promise, and a domain of valid values only never tests it. Same for the TWO docs (one selected, one only in memory: without it the "a gesture that ignored me makes me drift" clause is unreachable and the differential passes by vacuity) and for the filter at BOTH stages.
+🛑 **WRITTEN FROM THE INTENTION, NEVER COPIED FROM `gate.js`** — a twin only proves a copy agrees with itself. A divergence is never silenced by adjusting the model: you DECIDE which side is right and you write it down.
+⚠️ **OUTSIDE `mutate`, like `language-spec.js`, and for the same reason**: mutating a MODEL measures its differential's domain coverage, not its quality, and yields genuinely equivalent mutants. Its judge is the 4 engine sabotages of the differential. ⚠️ But the SUITE is in the Stryker vitest config — it exercises `gate.js`, which IS mutated.
+⚠️ The 4 cascade asymmetries live in the model as DATA (`FRAMEWORK`, `GLOBAL_KEY`), never as a buried `if`: an asymmetry nobody can enumerate is an asymmetry nobody can audit.
+✅ **PART ⓪ — THE "OPERATOR OUTSIDE THE JUDGES" CLASS IS NOW CLOSED BY A MACHINE (19/08/2026).** The exhaustive domain must EXERCISE every word of the vocabulary, **DERIVED from `RULE_KEYS`/`KNOWN`** and **PROBED ON THE REAL GENERATOR** (never a grep of this file's text: a name in a comment would satisfy a grep). A word added tomorrow lands in the table BY ITSELF and stays RED until it is exercised — or declared out of scope WITH ITS REASON, plus an INVERSE check that reddens when a justification becomes false.

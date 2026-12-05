@@ -1,0 +1,12 @@
+---
+rules: [{"pattern":"leak-list.js","scope":[["ctxroute"],["pre-commit","example.","test.","settimeout","leak-list.js","exceptions"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"leak-list.test.js","scope":[["ctxroute"],["pre-commit","example.","test.","settimeout","leak-list.js","exceptions"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"leak-gate.test.js","scope":[["ctxroute"],["pre-commit","example.","test.","settimeout","leak-list.js","exceptions"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 54
+rank: 566
+---
+# personal-leak — the gate that stops personal data from reaching a PUBLIC repo (3/4)
+🛑 **THE GATE WAS RIGHT — IT HAD SIMPLY NEVER RUN.** The email was detectable by the GENERIC pattern (measured: it goes red with no private list at all), but nothing triggers this test between writing and pushing. Hence `.githooks/pre-commit`: **the repo's only blocking gate** (~0.9 s), and the ONLY possible place for the "client names" half — CI necessarily runs in generic mode, private terms do not travel in a public repo.
+⚠️ **WORD BOUNDARIES, never substrings**: a short first name is a sub-word of common words (2 real false positives on 08-04). And from the personal folder we keep ONLY the last segment — "Users" is generic and would make the gate red everywhere (6 false positives).
+⚠️ **MUST STAY GREEN ON A CLEAN CLONE**: private list absent ⇒ GENERIC mode (real email, CGNAT/Tailscale block IP), never a failure. Documentation ranges (RFC 5737) and `example.`/`test.` (RFC 2606) stay ALLOWED — banning them would make the doctrine unusable.
+⚠️ **TEXT, NOT AST**: here a name in a comment or a string IS the leak, and most leaks lived in `.md` files. AST (good for `setTimeout`) would be blind exactly where it really leaks.
+⚠️ **`leak-list.js` = SINGLE SOURCE of "which terms to protect?" (2026-08-16)**: declared + derived − `exceptions` (derived terms that are NOT personal data — real case: the BRAND has a client folder, it went red on healthy content). Consumed by the test AND by the pre-commit launchers of chat-mcp/scheduler-mcp (ctxroute path resolved from HOME) — re-inlining it = a twin, and it diverged the same day. 🛑 An exception REMOVES a protection: never a client.

@@ -1,0 +1,9 @@
+---
+rules: [{"pattern":"scale-bench.test.js","scope":[["ctxroute"],["math.sqrt"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 186
+---
+# scale-bench.test.js: the SLOPE at the real sizing, never a millisecond (6/20)
+🔴 **AXIS B'S OLD ARITHMETIC, KEPT BECAUSE IT IS WHY THE FIX HAD TO BE THE CONSTANT.** Its sabotage walks the connection set for **~68 ns per client**; against the lock constant cell ④ read **1.24-1.28 against its 2.83 bar** and stayed RED. Solving `(C+12aL)/(C+1.5aL) ≥ 2.83` gives a top level of **≈ 23,000 established sockets** — past the ephemeral port range, and far past this bench's declared load bound (~2048 fds). ⇒ **no legitimate range restores it**. 🛑 Do NOT lower the bar, and never read such a red as noise: it is the true statement that the criterion has stopped discriminating.
+📐 **BAR B = √(load factor) = √8 = 2.83, `Math.sqrt` OF THE LEVELS, never a literal** — geometric mean of model O(1) (ratio 1) and model linear-in-fleet (ratio 8 = 768/96). Move a level, the bar moves. **~1.0 = healthy · ≥ 8 = linear in the fleet · ≥ 2.83 reddens.**
+📐 **MEASURED 2026-08-21, busy workstation, at the FIRST range 64…512 (K=4, bar 2.00): healthy 0.81 / 1.29 · sabotaged 2.95 / 2.55 · jitter 1.71 / 3.35.** Cell ④ reddened as it must, but 2.55 vs 2.00 is only 27 % of clearance. Fitting `C + a·N` on those two runs gives a fixed cost worth **52–90 connections' worth of walking** — and a fixed cost is diluted by a LARGER N, never by a different threshold. So the RANGE was widened (predicted 4.6–5.6 vs 2.83 — a prediction, not a reading). 🛑 The bar was NOT lowered and the sabotage was NOT made louder: tuning a strawman until it clears gives a gate that only catches the defect it was shaped for.

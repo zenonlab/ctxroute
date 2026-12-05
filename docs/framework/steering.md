@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"FILE-MAP.md","scope":["ctxroute"]},{"pattern":"REFACTOR-PLAN.md","scope":["ctxroute"]},{"pattern":"REFACTOR-ARCHIVE.md","scope":["ctxroute"]},{"pattern":"steering-single-copy.test.js","scope":["ctxroute"]}]
+mode: smart
+threshold: 91
+---
+# FILE-MAP.md / REFACTOR-PLAN.md — the repo's 2 STEERING documents (1/8)
+⚠️ **`FILE-MAP.md` = EXHAUSTIVENESS net** : 1 line per file, NEVER a judgment of importance — a file outside the list is a hole BY DEFINITION. Add/delete/rename ⇒ UPDATE **in the same action**. Sealed by part ② of `coverage-gate.test.js` (it reads this file AND the skill).
+⚠️ **NEVER merge it back into the skill** : pulled out on 2026-07-31 because it weighed 48 % of it and pushed the whole skill past the harness frame — it was therefore EVICTED, i.e. ABSENT from the context.
+🛑 **ONE PHYSICAL COPY FOR EVERY WORKTREE, RESOLVED BY `paths.js` — NEVER BY A TREE'S OWN `__dirname` (2026-08-22).** Both journals are GITIGNORED (personal values, public repo), so they follow NO branch, NO merge and NO checkout: each worktree held its OWN copy and they DIVERGED — two trees on the same commit, **75 lines apart on the plan, 17 on the archive**, and **TWO of that morning's three reds came from that single cause** (judges accusing rows already rewritten in the other tree, i.e. a repair about to be done TWICE). They now live in the repository's COMMON directory (`git rev-parse --git-common-dir`), which git shares between every worktree and which is intrinsically outside the tracked tree — **one state, one owner, everyone else a client**, the injection-store doctrine applied to the steering documents. 🛑 Making them tracked is REFUSED (personal data, public repo), and the resolution is **FAIL-CLOSED**: no common directory ⇒ a NAMED REFUSAL, never a fallback to a per-tree path — that fallback IS the divergence, re-created with nothing going red. Sealed by `steering-single-copy.test.js` (a REAL repo + a REAL linked worktree, seen red on the exact defect).
+More of this doc arrives when a gesture names its subject: `steering-part2.md` to `steering-part8.md`.

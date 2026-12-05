@@ -1,0 +1,8 @@
+---
+rules: [{"pattern":"scale-bench.test.js","scope":[["ctxroute"],["cont_cpu_floor_ms","unmeasured","spread"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 186
+---
+# scale-bench.test.js: the SLOPE at the real sizing, never a millisecond (9/20)
+🔴 **AND ALL THREE OF THIS CELL'S DECIDABILITY GUARDS HAD TO LEARN THE SAME WORD (2026-09-01).** Three separate guards of SCALE-D were read as a code regression in two days, and all three named the RUNNER: the fail-open drop above · the `nu` inter-quartile refusal (`THIS RUN CANNOT DECIDE`, which failed the build on macOS) · and the **`CONT_CPU_FLOOR_MS` phase floor** (ubuntu: phases of 100/124/170/200 ms against a 100 ms floor — a phase too SHORT for the clock to resolve, i.e. a statement about the machine's speed). On shared hardware one or another trips on nearly every run. ⇒ **a guard describing the MACHINE renders `UNMEASURED`; a guard describing the LOAD stays an assertion** (a driver that opened no socket, held no lock or ran no section is a defect wherever it runs). No bar, floor or sabotage was touched. ⚠️ **THE HONEST NAME FOR ALL OF IT IS BUDGETARY**: a cell that reads a clock belongs on DEDICATED hardware, there is none and none will be bought until a client pays for this product (operator decision, written in the backlog). The tri-state is the free half of that answer, never a substitute for it.
+🛑 **THE NOISE FIGURE THAT GATES IS THE INTER-QUARTILE RATIO, NEVER max/min.** `nu` = the spread of the CENTRAL half (the noise of the median, the statistic actually used) and it gates; `spread` = max/min, reported and gating NOTHING — it measures the outliers the median exists to discard.

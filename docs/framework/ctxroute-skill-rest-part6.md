@@ -1,0 +1,7 @@
+---
+mode: "smart"
+threshold: 30
+rules: [{"pattern":"ctxroute","exclude":["explain.js","ctxroute/docs/","ctxroute-config.json","NOSKILL"],"scope":["category","category-pure.js","[[…],[…]]","category-store-pure.js","harness-profile.identity","role:main","role:subagent","type:<agent_type>","depth:","enforce","defaults.{source}","defaults.session","category.md"],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"],"match":["-command","-commandPaths"]}}]
+---
+# ctxroute-skill-rest (6/29)
+   - **`category`** = the language's ONE word for WHO is acting (`match`/`scope`/`exclude` say WHAT, and stay blind to identity) — NEVER a trigger, it NARROWS. Meaning in ONE pure module, `src/category-pure.js`: flat = OR, grouped `[[…],[…]]` = AND, `-x` SUBTRACTS (never an OR of negatives — "sub-agents except Explore" must not let the main agent in), fail-closed (unmet positive or a negative on an unmeasured fact excludes). The context carries the categories DECLARED by a policy (`category-store-pure.js`, set by `ctxroute-policies`, never here) plus the identity DERIVED per gesture through `harness-profile.IDENTITY`: `role:main`/`role:subagent`/`type:<agent_type>` (reserved namespaces, never stored, never inherited; no `depth:` — no harness names a parent). An identity exclusion is silent, a declared one feeds the badge. 2-stage cascade like `enforce` (entry > `defaults.{source}`, `defaults.session` included, no global). Absent = universal (parity). Detail: `category.md`.

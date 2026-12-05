@@ -1,0 +1,8 @@
+---
+mode: "smart"
+rank: 512
+rules: [{"pattern":"harness-profile.js","scope":[["ctxroute"],["identity","category-pure.contextfacts","role:main","role:subagent","type:<x>","sendsagentid"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"harness-profile-gate.test.js","scope":[["ctxroute"],["identity","category-pure.contextfacts","role:main","role:subagent","type:<x>","sendsagentid"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# harness-profile.js — THE HARNESS DIALECT, IN ONE SINGLE PLACE (㊽, 2026-08-14) (5/5)
+🔑 **`IDENTITY` (2026-10-07) — WHERE each harness writes WHO is acting**: `{idField, typeField, sendsAgentId}` per harness, read by `category-pure.contextFacts` to derive `role:main`/`role:subagent`/`type:<x>`. 🛑 `sendsAgentId` is a MEASURED PROMISE (every sub-agent gesture carries the id, so an absence means the main agent) — never a default: without it no role is derived. IF you port a harness, you MUST fill its entry from a REAL sub-agent payload, or leave it absent (no identity derived, fail-closed).
+🔑 **`CHARS_PER_TOKEN` (2026-12-03) — how a window observed in TOKENS becomes CHARACTERS** for the words that read a share (`cost.share`, `gap`, `tiers`): `claudeCode` 2.07, MEASURED with `/context`. Each shell hands it to `pretool-core` as `charsPerToken` (the mod lane reads its declared harness). 🛑 A harness absent here has NO share (those words stay inert), never a guessed ratio: IF you port a harness with a window sensor, you MUST measure its ratio first.

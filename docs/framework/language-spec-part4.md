@@ -1,0 +1,9 @@
+---
+mode: "smart"
+rank: 512
+rules: [{"pattern":"language-spec.js","scope":[["ctxroute"],["garde","universetrigger","content"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"spec-differential.test.js","scope":[["ctxroute"],["garde","universetrigger","content"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# language-spec.js — THE INDEPENDENT MODEL (the only judge of SEMANTICS) (4/6)
+✅ **`keys` MODELLED 19/08/2026 — AND IT IMMEDIATELY EARNED ITS KEEP.** The operator had shipped the day before with a schema, a validator, a dedicated suite, 959 green tests and 100 % mutation… and was in **NO judge**: this model did not know it, so the 408,996 exhaustive cases enumerated a language `keys` was not part of. **An operator outside the model is an operator whose semantics nobody verifies.** Teaching it the operator (universe per axis: `garde()` for the filters, `universeTrigger()` for the trigger) turned the differential RED at once and found **two real defects, in two rounds**: ① a whitelist REPLACED only for the trigger (780 divergences) ② `exclude` fell back to per-candidate evaluation as soon as `keys` removed the command from the params — **㊼ again**, this time reachable (192 divergences). Both times the ENGINE was wrong and was fixed. Domain: **743,904** cases on the `file` source, **892,224** across the 4 sources.
+⚠️ **THE DOMAIN MUST CARRY A PAYLOAD KEY** (a gesture with a `content`): without it, the WIDENING of a whitelist is UNREACHABLE and the differential judges it not at all. Same class as the depth hole of 14/08 — *a domain that does not reach a capability does not measure it*.
+🛑 **WHEN A NEW OPERATOR SHIPS, THIS FILE IS PART OF THE DELIVERY**, exactly like the schema and the validator. Shipping without it is shipping a semantics no machine reads.

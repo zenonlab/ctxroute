@@ -1,0 +1,9 @@
+---
+mode: "smart"
+rank: 512
+rules: [{"pattern":"harness-profile.js","scope":[["ctxroute"],["language-spec.js","extractfilepaths","derived-observables.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"harness-profile-gate.test.js","scope":[["ctxroute"],["language-spec.js","extractfilepaths","derived-observables.js"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+---
+# harness-profile.js — THE HARNESS DIALECT, IN ONE SINGLE PLACE (㊽, 2026-08-14) (3/5)
+⚠️ **The SPEC (`language-spec.js`) consumes the SAME profile**: it describes the semantics (∃/∀), not a harness's names. Without that, the differential would prove a LIST divergence instead of a MEANING divergence.
+✅ **`cwd` IS A DECLARED PATH KEY SINCE 19/08/2026.** It used to be pushed as a SPECIAL CASE inside `extractFilePaths`, hence **outside every key universe**: `keys` could not address it in either form, while the operator's entire contract is "which parameter keys are visible". So the one parameter that separates "I am WORKING here" from "I am QUOTING it" was exactly the one it could not reach — the distinction `keys` was written for. **Default behaviour unchanged** (it was already a candidate); what changed is that it is DECLARED, hence narrowable. 🛑 A hard-coded special case is not data: this file exists so the dialect is DATA, and an exception living in the engine cancels that guarantee for the key it covers.
+🔴 **THE DERIVED FACTS HAVE LEFT THIS FILE — `derived-observables.js` (2026-08-20, evening).** This file is the harness DIALECT: names a third party really sends. A fact we COMPUTE from what it sends — the directory a `cd X && …` designates, the paths it reconstructs — has another authority: nobody sends it, we decide it exists. **Universe = the harness's facts ∪ our derivations**, two authorities, two files.

@@ -1,0 +1,10 @@
+---
+rules: [{"pattern":"corpus-cache.js","scope":[["ctxroute"],["typeof","enablecache","cachedwatchers","size","filecount","kind"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}},{"pattern":"corpus-cache.test.js","scope":[["ctxroute"],["typeof","enablecache","cachedwatchers","size","filecount","kind"]],"keys":{"scope":["file_path","path","cwd","command","content","new_string","old_string","body","input","patch"]}}]
+mode: "smart"
+threshold: 39
+---
+# corpus-cache.js — the daemon stops re-reading what nothing changed (3/3)
+⚠️ **A CEILING IS A POSITIVE NUMBER OR IT IS ABSENT** — `0` and any negative mean "the caller said nothing", so the DECLARED default applies; they never mean "hold nothing". A caller that wants the bound to bite passes 1 and fills it. 🛑 No `typeof` guard in front of that test: the only caller is `enableCache`, `undefined > 0` is already false, and a guard nothing can reach is dead code that freezes itself.
+⚠️ **`cachedWatchers()` IS THE OBSERVABLE OF A BOUNDED OS RESOURCE** (inotify watches, file descriptors) on a process that runs for weeks, and the only way to prove from outside that ONE watch was armed per walked directory — one too many is a leak, one too few is a directory nobody can be told about, i.e. a stale corpus served in silence. ⚠️ It TRAVERSES the map: observability only, never the hot path (`size`/`fileCount` are exact integers for that reason).
+⚠️ **ONLY THE FILE KIND NAMES ITSELF** — a root entry carries no `kind`, because the one reader is `=== 'file'` and any other value behaved identically: dead data that reads like a decision. A third kind turns that equality into a switch and every kind names itself again.
+⚠️ **FILE CEILING: 16 files AND 4,194,304 characters**, both, because one alone is refutable — the count is defeated by a single pathological file, the characters by thousands of tiny ones. Arithmetic: ~45 skills × 90–120 KB ≈ 5.4 MB if everything were held; 16 × 120 KB ≈ 1.9 MB of characters (~3.8 MB of RAM, a V8 string costing up to 2 bytes per character). Past either bound: READ THROUGH, never evict.
